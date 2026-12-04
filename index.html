@@ -6,69 +6,73 @@
 <title>文化素养 触屏配对</title>
 <style>
   :root{
-    --line:rgba(255,255,255,.14);
-    --card:rgba(255,255,255,.06);
-    --ok:#34d399;
-    --bad:#f87171;
-    --sel:#5eead4;
+    --bg-dark: #131b2b;
+    --line: rgba(147, 197, 253, 0.2);
+    --card: rgba(147, 197, 253, 0.08);
+    --pink: #f472b6;
+    --blue: #38bdf8;
+    --pink-light: rgba(244, 114, 182, 0.15);
+    --blue-light: rgba(56, 189, 248, 0.15);
+    --text: #e0f2fe;
+    --text-dim: #93c5fd;
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
   body{
-    margin:0;padding:14px 12px 40px;min-height:100vh;color:#e8eefc;
+    margin:0;padding:14px 12px 40px;min-height:100vh;color:var(--text);
     font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
-    background:radial-gradient(900px 500px at 15% -10%, #1b3b63, transparent),
-               radial-gradient(800px 400px at 100% -10%, #25306b, transparent),
-               #0b1220;
+    background: radial-gradient(circle at 10% 10%, rgba(56, 189, 248, 0.15), transparent 40%),
+                radial-gradient(circle at 90% 90%, rgba(244, 114, 182, 0.15), transparent 40%),
+                var(--bg-dark);
   }
   .wrap{max-width:1000px;margin:0 auto;}
   .hud{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;}
-  .brand{font-size:17px;font-weight:700;letter-spacing:.3px;}
-  .brand i{color:#5eead4;font-style:normal;}
+  .brand{font-size:17px;font-weight:700;letter-spacing:.3px;color:#fff;}
+  .brand i{color:var(--pink);font-style:normal;}
   .stats{display:flex;gap:8px;flex-wrap:wrap;}
-  .stat{background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:9px;padding:5px 10px;font-size:12px;color:#9fb0cc;}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:5px 10px;font-size:12px;color:var(--text-dim);}
   .stat b{color:#fff;font-size:14px;margin-left:3px;}
   .toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap;}
   .tabs{display:flex;gap:6px;flex-wrap:wrap;}
-  .tab{background:rgba(255,255,255,.05);border:1px solid var(--line);color:#b8c6dd;padding:5px 11px;border-radius:999px;font-size:12px;cursor:pointer;transition:.18s;font-family:inherit;}
-  .tab.on{background:linear-gradient(135deg,#2dd4bf,#3b82f6);color:#04121a;font-weight:700;border-color:transparent;}
-  .btn{background:rgba(255,255,255,.08);border:1px solid var(--line);color:#e8eefc;padding:7px 14px;border-radius:9px;font-size:13px;cursor:pointer;font-family:inherit;transition:.15s;}
-  .btn:hover{background:rgba(255,255,255,.15);}
-  .btn.primary{background:linear-gradient(135deg,#2dd4bf,#3b82f6);color:#04121a;font-weight:700;border:none;}
+  .tab{background:var(--blue-light);border:1px solid transparent;color:var(--blue);padding:5px 11px;border-radius:999px;font-size:12px;cursor:pointer;transition:.18s;font-family:inherit;}
+  .tab:hover{background: rgba(56, 189, 248, 0.25);}
+  .tab.on{background:linear-gradient(135deg,var(--pink),var(--blue));color:#fff;font-weight:700;box-shadow: 0 2px 10px rgba(244, 114, 182, 0.4);}
+  .btn{background:var(--card);border:1px solid var(--line);color:var(--text);padding:7px 14px;border-radius:9px;font-size:13px;cursor:pointer;font-family:inherit;transition:.15s;}
+  .btn:hover{background:var(--blue-light);}
+  .btn.pink{background: var(--pink-light);color: var(--pink);border-color: rgba(244, 114, 182, 0.4);}
+  .btn.pink:hover{background: rgba(244, 114, 182, 0.25);}
+  .btn.primary{background:linear-gradient(135deg,var(--pink),var(--blue));color:#fff;font-weight:700;border:none;}
   .board{position:relative;display:flex;gap:clamp(20px,8vw,100px);}
   .col{flex:1;display:flex;flex-direction:column;gap:9px;min-width:0;}
-  .card{padding:12px 10px;border-radius:11px;min-height:58px;display:flex;align-items:center;justify-content:center;text-align:center;background:var(--card);border:1px solid var(--line);font-size:13.5px;line-height:1.35;cursor:pointer;user-select:none;transition:background .15s,border-color .15s,transform .15s;word-break:break-word;}
+  .card{padding:12px 10px;border-radius:11px;min-height:58px;display:flex;align-items:center;justify-content:center;text-align:center;background:var(--card);border:1px solid var(--line);font-size:13.5px;line-height:1.35;cursor:pointer;user-select:none;transition:background .15s,border-color .15s,transform .15s;word-break:break-word;color:var(--text);}
   .card:active{transform:scale(.98);}
-  .card.sel{border-color:var(--sel);background:rgba(94,234,212,.15);box-shadow:0 0 0 2px rgba(94,234,212,.25);}
-  .card.matched{border-color:rgba(52,211,153,.55);background:rgba(52,211,153,.14);color:#b9f6d9;cursor:default;}
-  .card.wrong{border-color:var(--bad);background:rgba(248,113,113,.14);animation:shake .35s;}
+  .card.sel{border-color:var(--pink);background:var(--pink-light);box-shadow:0 0 0 2px rgba(244, 114, 182, 0.3);color:#fff;}
+  .card.matched{border-color:rgba(56, 189, 248, 0.6);background:var(--blue-light);color:var(--blue);cursor:default;}
+  .card.wrong{border-color:#f87171;background:rgba(248,113,113,.14);color:#fca5a5;animation:shake .35s;}
   @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}50%{transform:translateX(5px)}75%{transform:translateX(-3px)}}
   .lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;}
-  .toast{margin-top:16px;padding:11px 13px;border-radius:11px;min-height:48px;display:flex;align-items:center;font-size:13px;line-height:1.55;background:rgba(255,255,255,.05);border:1px solid var(--line);color:#a9bad4;transition:.2s;}
-  .toast.ok{background:rgba(52,211,153,.1);border-color:rgba(52,211,153,.35);color:#c7f9e4;}
-  .toast.bad{background:rgba(248,113,113,.1);border-color:rgba(248,113,113,.35);color:#ffd3d3;}
-  .overlay{position:fixed;inset:0;z-index:50;padding:16px;background:rgba(4,8,16,.85);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;}
+  .toast{margin-top:16px;padding:11px 13px;border-radius:11px;min-height:48px;display:flex;align-items:center;font-size:13px;line-height:1.55;background:var(--card);border:1px solid var(--line);color:var(--text-dim);transition:.2s;}
+  .toast.ok{background:var(--blue-light);border-color:rgba(56, 189, 248, 0.4);color:var(--blue);}
+  .toast.bad{background:rgba(248,113,113,.1);border-color:rgba(248,113,113,.3);color:#fca5a5;}
+  .overlay{position:fixed;inset:0;z-index:50;padding:16px;background:rgba(4,8,16,.8);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;}
   .overlay.hide{display:none;}
-  .modal{width:100%;max-width:680px;max-height:88vh;padding:20px;border-radius:16px;background:#121c2e;border:1px solid rgba(255,255,255,.12);display:flex;flex-direction:column;}
+  .modal{width:100%;max-width:680px;max-height:88vh;padding:20px;border-radius:16px;background:#182233;border:1px solid var(--line);display:flex;flex-direction:column;box-shadow: 0 10px 30px rgba(0,0,0,0.5);}
   .modal-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-shrink:0;}
-  .modal h2{margin:0;font-size:18px;}
-  .close-btn{background:none;border:none;color:#9fb0cc;font-size:24px;cursor:pointer;padding:0;}
+  .modal h2{margin:0;font-size:18px;color:var(--pink);}
+  .close-btn{background:none;border:none;color:var(--text-dim);font-size:24px;cursor:pointer;padding:0;}
   .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:16px;flex-shrink:0;}
-  .kpi{background:rgba(255,255,255,.05);border-radius:10px;padding:8px 4px;text-align:center;}
-  .kpi b{display:block;font-size:18px;color:#5eead4;}
-  .kpi span{font-size:11px;color:#8fa2bd;}
+  .kpi{background:var(--card);border-radius:10px;padding:8px 4px;text-align:center;}
+  .kpi b{display:block;font-size:18px;color:var(--pink);}
+  .kpi span{font-size:11px;color:var(--text-dim);}
   .scroll-area{flex:1;overflow-y:auto;padding-right:6px;}
   .scroll-area::-webkit-scrollbar{width:6px;}
-  .scroll-area::-webkit-scrollbar-thumb{background:rgba(255,255,255,.2);border-radius:3px;}
-  .review{list-style:none;padding:0;margin:0 0 16px;display:flex;flex-direction:column;gap:9px;}
-  .review li{background:rgba(255,255,255,.04);border-left:3px solid #2dd4bf;border-radius:8px;padding:10px;font-size:13px;line-height:1.5;}
-  .review li b{color:#7dd3fc;display:block;margin-bottom:4px;}
-  .review li small{display:block;color:#a9bad4;font-size:12px;margin-top:4px;}
-  .review li em{display:block;font-style:normal;color:#f0a8a8;font-size:12px;margin-top:6px;background:rgba(248,113,113,.1);padding:4px 6px;border-radius:4px;}
-  .cat-title{margin:20px 0 10px;font-size:16px;color:#5eead4;font-weight:bold;border-bottom:1px solid rgba(94,234,212,.3);padding-bottom:6px;}
-  .cat-title:first-child{margin-top:0;}
-  .cat-sub{margin:16px 0 8px;font-size:14px;color:#e8eefc;font-weight:700;display:flex;align-items:center;}
-  .cat-sub::before{content:'';display:inline-block;width:4px;height:14px;background:#3b82f6;margin-right:8px;border-radius:2px;}
-  .modal-btns{display:flex;gap:10px;margin-top:10px;flex-shrink:0;}
+  .scroll-area::-webkit-scrollbar-thumb{background:var(--blue-light);border-radius:3px;}
+  .lib-item { margin-bottom: 12px; }
+  .lib-h1 { font-size: 16px; font-weight: bold; color: #fff; background: linear-gradient(90deg, var(--pink-light), transparent); border-left: 4px solid var(--pink); padding: 8px 12px; border-radius: 4px; margin: 16px 0 10px; }
+  .lib-h2 { font-size: 14px; font-weight: bold; color: var(--blue); margin: 12px 0 8px; padding-left: 8px; border-left: 3px solid var(--blue); }
+  .lib-content { font-size: 13px; line-height: 1.6; color: var(--text); padding-left: 12px; margin-bottom: 8px; }
+  .lib-content b { color: var(--pink); font-weight: 600; }
+  .lib-trap { display: block; font-size: 12px; color: #fca5a5; margin-top: 6px; padding: 6px 8px; background: rgba(248, 113, 113, 0.1); border-radius: 4px; border-left: 2px solid #f87171; }
+  .modal-btns{display:flex;gap:10px;margin-top:16px;flex-shrink:0;}
   .modal-btns .btn{flex:1;padding:11px;}
   @media (max-width:600px){
     .board{gap:20px;}
@@ -83,7 +87,7 @@
 <body>
 <div class="wrap">
   <div class="hud">
-    <div class="brand">🎓 <i>文化素养</i> 触屏配对</div>
+    <div class="brand">🎓<i>文化素养</i> 触屏配对</div>
     <div class="stats">
       <div class="stat">得分<b id="score">0</b></div>
       <div class="stat">连击<b id="combo">0</b></div>
@@ -93,7 +97,7 @@
   <div class="toolbar">
     <div class="tabs" id="tabs"></div>
     <div style="display:flex; gap:8px;">
-      <button class="btn" id="libBtn" style="color:#5eead4; border-color:rgba(94,234,212,.4);">📖 知识库</button>
+      <button class="btn pink" id="libBtn">📖 知识大纲</button>
       <button class="btn" id="restart">换一轮 ⟳</button>
     </div>
   </div>
@@ -112,7 +116,9 @@
       <button class="close-btn" onclick="document.getElementById('overlay').classList.add('hide')">×</button>
     </div>
     <div class="grid" id="kpis"></div>
-    <div class="scroll-area"><ul class="review" id="review"></ul></div>
+    <div class="scroll-area" id="reviewContent">
+      <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:9px;" id="review"></ul>
+    </div>
     <div class="modal-btns">
       <button class="btn" id="homeBtn">返回主页</button>
       <button class="btn primary" id="nextBtn">再来一轮</button>
@@ -123,7 +129,7 @@
 <div class="overlay hide" id="libOverlay">
   <div class="modal">
     <div class="modal-header">
-      <h2>📖 文化素养 · 考点全归纳</h2>
+      <h2>📖 考纲全归纳</h2>
       <button class="close-btn" id="libClose">×</button>
     </div>
     <div class="scroll-area" id="libContent"></div>
@@ -133,6 +139,7 @@
 <script>
 const DATA = [
   /* ===== 一、中外历史重大事件 ===== */
+  // 1.1 中国历史
   {t:'his_cn', a:'秦始皇', b:'统一六国·郡县制', tip:'建立首个中央集权封建王朝，废分封行郡县。', trap:'郡县制始于秦，不是周朝分封制。'},
   {t:'his_cn', a:'汉武帝', b:'罢黜百家，独尊儒术', tip:'采纳董仲舒建议，确立儒家正统地位。', trap:'始于汉武帝，不是秦始皇。'},
   {t:'his_cn', a:'隋炀帝', b:'创立进士科', tip:'科举制正式形成的标志。', trap:'萌芽于隋文帝，正式确立于隋炀帝。'},
@@ -142,61 +149,76 @@ const DATA = [
   {t:'his_cn', a:'鸦片战争', b:'中国近代史的开端', tip:'1840年爆发，开始沦为半殖民地半封建社会。', trap:'是近代史开端，不是近代化开端（洋务运动）。'},
   {t:'his_cn', a:'《南京条约》', b:'割让香港岛', tip:'中国近代第一个不平等条约。', trap:'割香港岛；九龙司是《北京条约》。'},
   {t:'his_cn', a:'《马关条约》', b:'割让台湾岛', tip:'1895年甲午战争后签订，割台湾、澎湖列岛。', trap:'赔款2亿两；《辛丑条约》赔款4.5亿两。'},
-  {t:'his_cn', a:'《辛丑条约》', b:'中国完全沦为半殖民地', tip:'1901年签订，赔款最多，标志清政府完全屈服。', trap:'没有割地条款，常被误认为有。'},
+  {t:'his_cn', a:'《辛丑条约》', b:'中国完全沦为半殖民地', tip:'1901年签订，赔款最多，清政府完全屈服。', trap:'没有割地条款，常被误认为有。'},
   {t:'his_cn', a:'辛亥革命', b:'推翻两千多年封建帝制', tip:'1911年武昌起义，结束君主专制。', trap:'推翻的是“帝制”（君主专制），不是“封建制度”。'},
   {t:'his_cn', a:'五四运动', b:'新民主主义革命的开端', tip:'1919年爆发，导火索是巴黎和会外交失败。', trap:'是革命性质转折点，不是近代史开端。'},
   {t:'his_cn', a:'中共一大', b:'1921年·上海', tip:'宣告中国共产党成立，后转移至嘉兴南湖。', trap:'在上海召开，不是北京或广州。'},
   {t:'his_cn', a:'遵义会议', b:'确立毛泽东在党中央的领导地位', tip:'1935年，生死攸关的转折点。', trap:'不是确立毛泽东思想为指导思想（中共七大）。'},
-  {t:'his_world', a:'文艺复兴', b:'人文主义', tip:'14-17世纪，肯定人的价值与尊严。', trap:'不是“理性主义”（启蒙运动）。'},
-  {t:'his_world', a:'启蒙运动', b:'理性主义', tip:'17-18世纪，反对专制，代表人物伏尔泰、卢梭。', trap:'常与文艺复兴“人文主义”混淆。'},
-  {t:'his_world', a:'《权利法案》', b:'英国君主立宪制', tip:'1689年颁布，限制王权，确立议会主权。', trap:'是君主立宪制，不是民主共和制。'},
-  {t:'his_world', a:'《独立宣言》', b:'美国建国', tip:'1776年7月4日发表，宣告脱离英国独立。', trap:'不是美国内战或制宪会议。'},
-  {t:'his_world', a:'十月革命', b:'世界上第一个社会主义国家', tip:'1917年列宁领导，建立苏维埃政权。', trap:'不是巴黎公社（无产阶级政权尝试，但失败）。'},
-  {t:'his_world', a:'第一次工业革命', b:'瓦特改良蒸汽机', tip:'18世纪从英国开始，人类进入“蒸汽时代”。', trap:'不是爱迪生发明电灯（第二次工业革命）。'},
+  
+  // 1.2 世界历史
+  {t:'his_world', a:'文艺复兴', b:'人文主义·意大利', tip:'14-17世纪发源于意大利，肯定人的价值。', trap:'不是“理性主义”（启蒙运动）。'},
+  {t:'his_world', a:'启蒙运动', b:'理性主义·法国', tip:'17-18世纪中心在法国，反对专制。', trap:'常与文艺复兴“人文主义”混淆。'},
+  {t:'his_world', a:'《权利法案》', b:'英国君主立宪制', tip:'1689年英国颁布，限制王权，确立议会主权。', trap:'是君主立宪制，不是民主共和制。'},
+  {t:'his_world', a:'《独立宣言》', b:'美国建国', tip:'1776年7月4日美国发表，宣告脱离英国独立。', trap:'不是美国内战或制宪会议。'},
+  {t:'his_world', a:'十月革命', b:'世界上第一个社会主义国家', tip:'1917年俄国列宁领导，建立苏维埃政权。', trap:'不是巴黎公社（无产阶级政权尝试，但失败）。'},
+  {t:'his_world', a:'第一次工业革命', b:'瓦特改良蒸汽机·英国', tip:'18世纪从英国开始，人类进入“蒸汽时代”。', trap:'不是爱迪生发明电灯（第二次工业革命）。'},
   {t:'his_world', a:'第二次世界大战', b:'雅尔塔体系', tip:'战后形成美苏两极格局。', trap:'凡尔赛-华盛顿体系是一战后。'},
 
   /* ===== 二、科学素养 ===== */
+  // 2.1 中国科技
   {t:'sci_cn', a:'《齐民要术》', b:'贾思勰·北魏', tip:'中国现存最早最完整的古代农业百科全书。', trap:'勿与徐光启《农政全书》（明朝）混淆。'},
   {t:'sci_cn', a:'《农政全书》', b:'徐光启·明朝', tip:'囊括明代农业生产与“农政”思想。', trap:'勿与北魏《齐民要术》混淆。'},
   {t:'sci_cn', a:'《天工开物》', b:'宋应星·明朝', tip:'“中国17世纪的工艺百科全书”。', trap:'不是《本草纲目》（李时珍）。'},
   {t:'sci_cn', a:'《本草纲目》', b:'李时珍·明朝', tip:'东方医药巨典，收录药物1892种。', trap:'不是《天工开物》（宋应星）。'},
-  {t:'sci_cn', a:'圆周率第七位', b:'祖冲之', tip:'南朝数学家，专著《缀术》，领先世界近千年。', trap:'不是张衡（地动仪）。'},
+  {t:'sci_cn', a:'圆周率第七位', b:'祖冲之·南朝', tip:'专著《缀术》，领先世界近千年。', trap:'不是张衡（地动仪）。'},
   {t:'sci_cn', a:'《授时历》', b:'郭守敬·元朝', tip:'古代最精密历法，与公历周期基本相同。', trap:'不是僧一行《大衍历》。'},
   {t:'sci_cn', a:'地动仪', b:'张衡·东汉', tip:'东汉科学家，还发明水运浑象仪。', trap:'不是祖冲之（南朝）。'},
+  {t:'sci_cn', a:'《梦溪笔谈》', b:'沈括·北宋', tip:'“中国科学史上的坐标”，记载了活字印刷术。', trap:'不是宋应星的《天工开物》。'},
+  {t:'sci_cn', a:'《神农本草经》', b:'最早的药物学著作', tip:'成书于东汉，中国最早的药物学专著。', trap:'不是《黄帝内经》（最早的医学典籍）。'},
+  {t:'sci_cn', a:'华佗', b:'麻沸散·五禽戏', tip:'东汉建安三神医之一，外科圣手。', trap:'张仲景是“医圣”，孙思邈是“药王”。'},
   {t:'sci_cn', a:'“东方红一号”', b:'中国第一颗人造地球卫星', tip:'1970年发射，第五个独立发射卫星的国家。', trap:'不是“神舟”系列（载人飞船）。'},
   {t:'sci_cn', a:'“杂交水稻之父”', b:'袁隆平', tip:'籼型杂交水稻，解决粮食问题。', trap:'勿与屠呦呦（青蒿素）混淆。'},
   {t:'sci_cn', a:'青蒿素', b:'屠呦呦', tip:'2015年诺贝尔生理学或医学奖。', trap:'不是袁隆平（杂交水稻）。'},
-  {t:'sci_cn', a:'《神农本草经》', b:'最早的药物学著作', tip:'成书于东汉，中国最早的药物学专著。', trap:'不是《黄帝内经》（最早的医学典籍）。'},
-  {t:'sci_cn', a:'华佗', b:'麻沸散·五禽戏', tip:'东汉建安三神医之一，外科圣手。', trap:'张仲景是“医圣”，董奉有“杏林春暖”典故。'},
-  {t:'sci_world', a:'牛顿', b:'万有引力定律', tip:'英国物理学家，经典力学奠基人。', trap:'不是爱因斯坦（相对论）。'},
-  {t:'sci_world', a:'达尔文', b:'生物进化论', tip:'《物种起源》提出自然选择学说。', trap:'不是孟德尔（遗传学）。'},
-  {t:'sci_world', a:'门捷列夫', b:'元素周期表', tip:'俄国化学家，发现元素周期律。', trap:'不是拉瓦锡（近代化学之父）。'},
-  {t:'sci_world', a:'爱迪生', b:'发明电灯', tip:'第二次工业革命代表，千余项专利。', trap:'不是瓦特（改良蒸汽机，第一次工业革命）。'},
-  {t:'sci_world', a:'爱因斯坦', b:'相对论', tip:'20世纪最伟大物理学家之一。', trap:'不是牛顿。'},
-  {t:'sci_world', a:'伽利略', b:'自由落体定律·望远镜', tip:'“近代力学之父”“现代科学之父”。', trap:'不是牛顿（万有引力）。'},
-  {t:'sci_world', a:'拉瓦锡', b:'近代化学之父', tip:'法国人，提出“元素”定义，创立氧化说。', trap:'不是门捷列夫（元素周期表）。'},
-  {t:'sci_world', a:'居里夫人', b:'发现钋和镭', tip:'两次获诺贝尔奖（物理+化学）。', trap:'不是弗莱明（青霉素）。'},
-  {t:'sci_world', a:'弗莱明', b:'青霉素', tip:'英国细菌学家，发现青霉素。', trap:'不是巴斯德（巴氏消毒法）。'},
-  {t:'sci_world', a:'孟德尔', b:'遗传定律', tip:'奥地利人，遗传学奠基人。', trap:'不是达尔文（进化论）。'},
+  {t:'sci_cn', a:'“两弹元勋”', b:'邓稼先', tip:'中国核武器研制工作的开拓者。', trap:'不是钱学森（中国航天之父/导弹之王）。'},
+  {t:'sci_cn', a:'中国航天之父', b:'钱学森', tip:'被誉为“中国科制之父”和“火箭之王”。', trap:'不是邓稼先（两弹元勋）。'},
+
+  // 2.2 西方科技
+  {t:'sci_world', a:'牛顿', b:'万有引力·英国', tip:'经典力学奠基人，《自然哲学的数学原理》。', trap:'不是爱因斯坦（相对论）。'},
+  {t:'sci_world', a:'达尔文', b:'生物进化论·英国', tip:'《物种起源》提出自然选择学说。', trap:'不是孟德尔（遗传学）。'},
+  {t:'sci_world', a:'门捷列夫', b:'元素周期表·俄国', tip:'发现元素周期律，并据此预言了新元素。', trap:'不是拉瓦锡（近代化学之父）。'},
+  {t:'sci_world', a:'爱迪生', b:'发明电灯·美国', tip:'第二次工业革命代表，一生千余项专利。', trap:'不是瓦特（改良蒸汽机，第一次工业革命）。'},
+  {t:'sci_world', a:'爱因斯坦', b:'相对论·美国/德国', tip:'20世纪最伟大物理学家，提出相对论。', trap:'不是牛顿。'},
+  {t:'sci_world', a:'伽利略', b:'自由落体·意大利', tip:'“近代力学之父”，发明天文望远镜。', trap:'不是牛顿（万有引力）。'},
+  {t:'sci_world', a:'拉瓦锡', b:'近代化学之父·法国', tip:'提出“元素”定义，创立氧化说。', trap:'不是门捷列夫（元素周期表）。'},
+  {t:'sci_world', a:'居里夫人', b:'发现钋和镭·波兰/法国', tip:'两次获诺贝尔奖（物理+化学），女性科学家。', trap:'不是弗莱明（青霉素）。'},
+  {t:'sci_world', a:'弗莱明', b:'青霉素·英国', tip:'英国细菌学家，发现抗生素拯救无数生命。', trap:'不是巴斯德（巴氏消毒法）。'},
+  {t:'sci_world', a:'孟德尔', b:'遗传定律·奥地利', tip:'遗传学奠基人，通过豌豆实验发现遗传规律。', trap:'不是达尔文（进化论）。'},
+
+  // 2.3 科学常识
   {t:'sci_common', a:'光年', b:'距离单位', tip:'光在真空中传播一年的距离。', trap:'常被误认为时间单位。'},
   {t:'sci_common', a:'人体最大的器官', b:'皮肤', tip:'总面积约1.5-2平方米。', trap:'不是肝脏（最大内脏器官）。'},
   {t:'sci_common', a:'PH值小于7', b:'酸性', tip:'PH=7中性，>7碱性。', trap:'小于7是酸性，注意反直觉。'},
-  {t:'sci_common', a:'世界上最大的洋', b:'太平洋', tip:'面积最大、最深。', trap:'不是大西洋。'},
+  {t:'sci_common', a:'世界上最大的洋', b:'太平洋', tip:'面积最大、最深的大洋。', trap:'不是大西洋。'},
   {t:'sci_common', a:'尼罗河', b:'外流河', tip:'注入地中海，不属于内流河。', trap:'内流河如塔里木河；尼罗河是外流河。'},
   {t:'sci_common', a:'两栖动物', b:'大鲵（娃娃鱼）', tip:'幼体水生用鳃，成体用肺呼吸。', trap:'不是爬行动物（如鳄鱼、龟）。'},
   {t:'sci_common', a:'3C认证', b:'中国强制性产品认证', tip:'China Compulsory Certification。', trap:'不是质量认证或环保认证。'},
+  {t:'sci_common', a:'大熊猫', b:'食肉目动物', tip:'分类学上属于食肉目，虽然主要吃竹子。', trap:'常误以为属于食草目。'},
 
   /* ===== 三、传统文化素养 ===== */
+  // 3.1 天文历法
   {t:'culture_astro', a:'三更', b:'子时（23点—1点）', tip:'一夜五更，每更两小时。', trap:'不是凌晨3点（五更）。'},
   {t:'culture_astro', a:'天干', b:'甲乙丙丁戊己庚辛壬癸', tip:'十天干配十二地支成六十甲子。', trap:'不是地支（子丑寅卯等）。'},
   {t:'culture_astro', a:'地支', b:'子丑寅卯辰巳午未申酉戌亥', tip:'十二地支对应十二生肖。', trap:'不是天干。'},
   {t:'culture_astro', a:'二十四节气', b:'反映太阳直射点变化', tip:'观察太阳周年运动总结。', trap:'不是反映月亮阴晴圆缺（农历）。'},
+  // 3.2 民族民俗
   {t:'culture_festival', a:'元宵节', b:'赏灯·吃元宵', tip:'正月十五，又称上元节。', trap:'不是中秋（吃月饼）。'},
   {t:'culture_festival', a:'端午节', b:'纪念屈原', tip:'赛龙舟、吃粽子，五月初五。', trap:'不是寒食节（纪念介子推）。'},
   {t:'culture_festival', a:'重阳节', b:'登高·插茱萸', tip:'九月初九，王维“遍插茱萸少一人”。', trap:'不是清明（扫墓）。'},
   {t:'culture_festival', a:'春节', b:'爆竹·屠苏·新桃换旧符', tip:'王安石诗句描写春节。', trap:'不是元宵（赏灯）。'},
+  // 3.3 神话传说
   {t:'culture_myth', a:'精卫填海', b:'《山海经》', tip:'中国古代神话。', trap:'不是《淮南子》（女娲补天、后羿射日）。'},
   {t:'culture_myth', a:'牛郎织女', b:'七夕节', tip:'中国传统民间故事。', trap:'不是端午（白蛇传）。'},
+  // 3.4 古代称谓
   {t:'culture_title', a:'豆蔻年华', b:'女子十三四岁', tip:'杜牧“娉娉袅袅十三余”。', trap:'不是十五岁（及笄）。'},
   {t:'culture_title', a:'及笄之年', b:'女子十五岁', tip:'束发插簪，表示成年。', trap:'不是弱冠（男子二十岁）。'},
   {t:'culture_title', a:'弱冠', b:'男子二十岁', tip:'男子二十岁行冠礼。', trap:'不是女子称谓。'},
@@ -206,66 +228,84 @@ const DATA = [
   {t:'culture_title', a:'花甲', b:'60岁', tip:'干支纪年六十年一循环。', trap:'不是古稀（70岁）。'},
   {t:'culture_title', a:'古稀', b:'70岁', tip:'“人生七十古来稀”。', trap:'不是花甲（60岁）。'},
   {t:'culture_title', a:'耄耋', b:'80—90岁', tip:'指八九十岁的年纪。', trap:'不是花甲或古稀。'},
+  // 3.5 选官与教育
   {t:'culture_edu', a:'科举制创立', b:'隋炀帝', tip:'设进士科，科举制正式形成。', trap:'不是隋文帝（萌芽）。'},
   {t:'culture_edu', a:'连中三元', b:'解元·会元·状元', tip:'乡试第一解元，会试第一会元，殿试第一状元。', trap:'不是“乡元、会元、殿元”。'},
   {t:'culture_edu', a:'殿试第一', b:'状元', tip:'一甲三名：状元、榜眼、探花。', trap:'不是会元（会试第一）。'},
+  // 3.6 官员制度
   {t:'culture_off', a:'三省六部制', b:'中书省（决策）', tip:'中书决策，门下审议，尚书执行。', trap:'决策在中书省，不是门下省。'},
+  // 3.7 文化遗产
   {t:'culture_her', a:'五岳·东岳', b:'泰山·山东', tip:'五岳：泰华衡恒嵩。', trap:'黄山不属于五岳（三山之一）。'},
   {t:'culture_her', a:'四大名楼', b:'岳阳楼·黄鹤楼·滕王阁·鹳雀楼', tip:'通行说法不含蓬莱阁。', trap:'蓬莱阁常作为干扰项。'},
   {t:'culture_her', a:'四大石窟', b:'敦煌·云冈·龙门·麦积山', tip:'中国四大石窟艺术宝库。', trap:'不是大足石刻（世界文化遗产，但不在四大石窟之列）。'},
+  {t:'culture_her', a:'四大发明', b:'造纸术·指南针·火药·印刷术', tip:'改变世界历史进程的四大发明。', trap:'不包括地动仪或算盘。'},
 
   /* ===== 四、文学常识 ===== */
+  // 4.1 中国古代文学
   {t:'lit_cn_anc', a:'《离骚》', b:'屈原·第一首长篇抒情诗', tip:'楚辞代表作，浪漫主义源头。', trap:'《诗经》是现实主义源头。'},
   {t:'lit_cn_anc', a:'《史记》', b:'司马迁·第一部纪传体通史', tip:'“史家之绝唱，无韵之离骚”。', trap:'第一部编年体史书是《春秋》。'},
-  {t:'lit_cn_anc', a:'《资治通鉴》', b:'司马光·编年体', tip:'北宋司马光主编，编年体通史。', trap:'不是纪传体（《史记》）。'},
+  {t:'lit_cn_anc', a:'《资治通鉴》', b:'司马光·编年体通史', tip:'北宋司马光主编，编年体通史。', trap:'不是纪传体（《史记》）。'},
   {t:'lit_cn_anc', a:'唐宋八大家之首', b:'韩愈', tip:'“韩柳欧王曾三苏”。', trap:'不是柳宗元。'},
   {t:'lit_cn_anc', a:'诗仙', b:'李白', tip:'豪放飘逸，《蜀道难》《将进酒》。', trap:'诗圣是杜甫。'},
   {t:'lit_cn_anc', a:'诗圣', b:'杜甫', tip:'沉郁顿挫，诗史，《登高》《春望》。', trap:'诗仙是李白。'},
   {t:'lit_cn_anc', a:'《蜀道难》', b:'李白', tip:'不是杜甫作品，常作为“不属于”干扰项。', trap:'杜甫代表作有《登高》《春望》《茅屋为秋风所破歌》。'},
   {t:'lit_cn_anc', a:'《红楼梦》', b:'曹雪芹', tip:'古典小说巅峰。', trap:'不是吴承恩（西游记）。'},
   {t:'lit_cn_anc', a:'初唐四杰', b:'王勃·杨炯·卢照邻·骆宾王', tip:'初唐文学代表。', trap:'不是“唐宋八大家”。'},
+  // 4.2 中国现代文学
   {t:'lit_cn_mod', a:'《狂人日记》', b:'鲁迅·第一篇白话小说', tip:'现代文学史上第一篇白话小说。', trap:'《朝花夕拾》是散文集。'},
   {t:'lit_cn_mod', a:'《子夜》', b:'茅盾', tip:'现代最杰出的长篇小说之一。', trap:'不是鲁迅作品（常作为干扰项）。'},
   {t:'lit_cn_mod', a:'《骆驼祥子》', b:'老舍', tip:'人民艺术家代表作。', trap:'不是巴金（家）。'},
   {t:'lit_cn_mod', a:'《雷雨》', b:'曹禺', tip:'现代话剧奠基作。', trap:'不是老舍（茶馆）。'},
   {t:'lit_cn_mod', a:'《围城》', b:'钱钟书', tip:'“城外的人想冲进去”。', trap:'不是沈从文（边城）。'},
   {t:'lit_cn_mod', a:'“雨巷诗人”', b:'戴望舒', tip:'《雨巷》。', trap:'不是徐志摩（再别康桥）。'},
-  {t:'lit_world', a:'《哈姆雷特》', b:'莎士比亚·四大悲剧', tip:'四大悲剧：哈姆雷特、奥赛罗、李尔王、麦克白。', trap:'《威尼斯商人》是喜剧，不是悲剧。'},
-  {t:'lit_world', a:'《人间喜剧》', b:'巴尔扎克', tip:'资本主义社会百科全书。', trap:'不是雨果（悲惨世界）。'},
-  {t:'lit_world', a:'《战争与和平》', b:'列夫·托尔斯泰', tip:'俄国批判现实主义。', trap:'不是陀思妥耶夫斯基。'},
-  {t:'lit_world', a:'《老人与海》', b:'海明威', tip:'“人可以被毁灭，但不能被打败”。', trap:'不是马尔克斯（百年孤独）。'},
-  {t:'lit_world', a:'《双城记》', b:'狄更斯', tip:'英国作家，双城指伦敦和巴黎。', trap:'《呼啸山庄》是艾米莉·勃朗特的作品。'},
+  // 4.3 外国文学
+  {t:'lit_world', a:'《哈姆雷特》', b:'莎士比亚·英国', tip:'四大悲剧：哈姆雷特、奥赛罗、李尔王、麦克白。', trap:'《威尼斯商人》是喜剧，不是悲剧。'},
+  {t:'lit_world', a:'《人间喜剧》', b:'巴尔扎克·法国', tip:'资本主义社会百科全书。', trap:'不是雨果（悲惨世界）。'},
+  {t:'lit_world', a:'《战争与和平》', b:'列夫·托尔斯泰·俄国', tip:'俄国批判现实主义。', trap:'不是陀思妥耶夫斯基。'},
+  {t:'lit_world', a:'《老人与海》', b:'海明威·美国', tip:'“人可以被毁灭，但不能被打败”。', trap:'不是马尔克斯（百年孤独）。'},
+  {t:'lit_world', a:'《双城记》', b:'狄更斯·英国', tip:'双城指伦敦和巴黎。', trap:'《呼啸山庄》是艾米莉·勃朗特的作品。'},
+  {t:'lit_world', a:'《悲惨世界》', b:'雨果·法国', tip:'法国浪漫主义文学代表。', trap:'不是巴尔扎克（人间喜剧）。'},
+  {t:'lit_world', a:'《飞鸟集》', b:'泰戈尔·印度', tip:'亚洲第一位诺贝尔文学奖获得者。', trap:'不是纪伯伦（黎巴嫩/美国）。'},
+  {t:'lit_world', a:'《百年孤独》', b:'马尔克斯·哥伦比亚', tip:'魔幻现实主义代表作，诺贝尔文学奖。', trap:'不是海明威（老人与海）。'},
 
   /* ===== 五、艺术常识 ===== */
+  // 5.1 绘画
   {t:'art_paint', a:'《清明上河图》', b:'张择端·北宋', tip:'描绘汴京繁华。', trap:'不是《富春山居图》（黄公望·元）。'},
   {t:'art_paint', a:'画圣', b:'吴道子', tip:'唐代画家，《送子天王图》。', trap:'不是顾恺之（东晋）。'},
-  {t:'art_paint', a:'《洛神赋图》', b:'顾恺之', tip:'东晋画家。', trap:'不是吴道子（送子天王图）。'},
-  {t:'art_paint', a:'《格尔尼卡》', b:'毕加索', tip:'立体主义，控诉战争。', trap:'毕加索是西班牙人。'},
-  {t:'art_paint', a:'《向日葵》', b:'梵高', tip:'荷兰后印象派。', trap:'不是莫奈（印象派）。'},
-  {t:'art_paint', a:'《蒙娜丽莎》', b:'达·芬奇', tip:'文艺复兴三杰之一。', trap:'不是米开朗基罗（大卫）。'},
+  {t:'art_paint', a:'《洛神赋图》', b:'顾恺之·东晋', tip:'东晋画家。', trap:'不是吴道子（送子天王图）。'},
+  {t:'art_paint', a:'《格尔尼卡》', b:'毕加索·西班牙', tip:'立体主义，控诉战争。', trap:'毕加索不是法国人。'},
+  {t:'art_paint', a:'《向日葵》', b:'梵高·荷兰', tip:'荷兰后印象派。', trap:'不是莫奈（印象派·法国）。'},
+  {t:'art_paint', a:'《蒙娜丽莎》', b:'达·芬奇·意大利', tip:'文艺复兴三杰之一。', trap:'不是米开朗基罗（大卫·意大利）。'},
+  // 5.2 文字与书法
   {t:'art_callig', a:'书圣', b:'王羲之', tip:'《兰亭序》。', trap:'画圣是吴道子。'},
   {t:'art_callig', a:'天下第一行书', b:'《兰亭序》', tip:'王羲之。', trap:'天下第二行书是颜真卿《祭侄文稿》。'},
   {t:'art_callig', a:'天下第二行书', b:'《祭侄文稿》', tip:'颜真卿。', trap:'不是王羲之。'},
   {t:'art_callig', a:'草圣', b:'张旭', tip:'“颠张狂素”，善草书。', trap:'不是怀素（也是草书大家，但草圣通常指张旭）。'},
-  {t:'art_sculpt', a:'《大卫》', b:'米开朗基罗', tip:'文艺复兴雕塑。', trap:'不是罗丹（思想者）。'},
-  {t:'art_sculpt', a:'《思想者》', b:'罗丹', tip:'法国雕塑家。', trap:'不是米开朗基罗。'},
+  // 5.3 雕塑
+  {t:'art_sculpt', a:'《大卫》', b:'米开朗基罗·意大利', tip:'文艺复兴雕塑。', trap:'不是罗丹（思想者）。'},
+  {t:'art_sculpt', a:'《思想者》', b:'罗丹·法国', tip:'法国雕塑家。', trap:'不是米开朗基罗。'},
   {t:'art_sculpt', a:'秦始皇陵兵马俑', b:'陕西西安', tip:'世界第八大奇迹。', trap:'不是洛阳。'},
-  {t:'art_craft', a:'景德镇', b:'瓷都', tip:'江西景德镇。', trap:'不是宜兴（陶都）。'},
-  {t:'art_craft', a:'宜兴', b:'陶都', tip:'江苏宜兴。', trap:'不是景德镇。'},
+  // 5.4 手工艺
+  {t:'art_craft', a:'景德镇', b:'瓷都·江西', tip:'江西景德镇。', trap:'不是宜兴（陶都·江苏）。'},
+  {t:'art_craft', a:'宜兴', b:'陶都·江苏', tip:'江苏宜兴。', trap:'不是景德镇。'},
   {t:'art_craft', a:'四大名绣', b:'苏绣·湘绣·粤绣·蜀绣', tip:'不包括京绣。', trap:'京绣常作为干扰项。'},
+  // 5.5 建筑
   {t:'art_arch', a:'故宫', b:'世界现存最大木质结构建筑群', tip:'北京故宫。', trap:'不是布达拉宫。'},
   {t:'art_arch', a:'赵州桥', b:'李春·隋朝', tip:'世界上现存最古老的敞肩石拱桥。', trap:'不是李冰（都江堰）。'},
   {t:'art_arch', a:'比萨斜塔', b:'意大利', tip:'比萨大教堂钟楼。', trap:'不是法国。'},
-  {t:'art_music', a:'交响曲之父', b:'海顿', tip:'古典主义作曲家。', trap:'不是巴赫（音乐之父）。'},
-  {t:'art_music', a:'音乐之父', b:'巴赫', tip:'西方音乐之父。', trap:'不是海顿。'},
-  {t:'art_music', a:'《命运交响曲》', b:'贝多芬', tip:'第五交响曲。', trap:'不是莫扎特。'},
+  // 5.6 音乐
+  {t:'art_music', a:'交响曲之父', b:'海顿·奥地利', tip:'古典主义作曲家。', trap:'不是巴赫（音乐之父·德国）。'},
+  {t:'art_music', a:'音乐之父', b:'巴赫·德国', tip:'西方音乐之父。', trap:'不是海顿。'},
+  {t:'art_music', a:'《命运交响曲》', b:'贝多芬·德国', tip:'第五交响曲，乐圣。', trap:'不是莫扎特（奥地利）。'},
   {t:'art_music', a:'《黄河大合唱》', b:'冼星海', tip:'光未然作词。', trap:'不是聂耳（义勇军进行曲）。'},
   {t:'art_music', a:'《高山流水》', b:'伯牙·钟子期', tip:'古琴曲，知音典故。', trap:'不是《十面埋伏》（琵琶曲）。'},
+  // 5.7 中国戏曲
   {t:'art_opera', a:'京剧四大名旦', b:'梅兰芳·尚小云·程砚秋·荀慧生', tip:'梅兰芳为首。', trap:'不是四大须生。'},
   {t:'art_opera', a:'京剧脸谱·红脸', b:'忠勇侠义', tip:'关公。', trap:'白脸是奸诈（曹操）。'},
   {t:'art_opera', a:'京剧脸谱·白脸', b:'阴险奸诈', tip:'曹操。', trap:'红脸是忠勇。'},
-  {t:'art_opera', a:'《牡丹亭》', b:'汤显祖', tip:'明代戏曲家。', trap:'不是关汉卿（窦娥冤）。'},
-  {t:'art_opera', a:'《窦娥冤》', b:'关汉卿', tip:'元曲四大家之一。', trap:'不是汤显祖（牡丹亭）。'},
+  {t:'art_opera', a:'《牡丹亭》', b:'汤显祖·明朝', tip:'明代戏曲家。', trap:'不是关汉卿（窦娥冤·元朝）。'},
+  {t:'art_opera', a:'《窦娥冤》', b:'关汉卿·元朝', tip:'元曲四大家之一。', trap:'不是汤显祖（牡丹亭）。'},
+  // 5.8 电影
   {t:'art_movie', a:'世界电影诞生', b:'1895年·法国', tip:'卢米埃尔兄弟。', trap:'不是美国（好莱坞）。'},
   {t:'art_movie', a:'中国第一部电影', b:'《定军山》', tip:'1905年。', trap:'不是《歌女红牡丹》（第一部有声电影）。'}
 ];
@@ -338,7 +378,7 @@ function onClick(side,id,el){
 }
 
 function drawLine(pair){
-  const path=document.createElementNS(NS,'path');path.setAttribute('fill','none');path.setAttribute('stroke','#34d399');path.setAttribute('stroke-width','2.2');path.setAttribute('stroke-linecap','round');path.setAttribute('opacity','0.85');svg.appendChild(path);pair.lineEl=path;updateLine(pair);
+  const path=document.createElementNS(NS,'path');path.setAttribute('fill','none');path.setAttribute('stroke','var(--blue)');path.setAttribute('stroke-width','2.5');path.setAttribute('stroke-linecap','round');path.setAttribute('opacity','0.9');svg.appendChild(path);pair.lineEl=path;updateLine(pair);
   try{const len=path.getTotalLength();path.style.strokeDasharray=String(len);path.style.strokeDashoffset=String(len);requestAnimationFrame(()=>{path.style.transition='stroke-dashoffset .45s ease-out';path.style.strokeDashoffset='0'})}catch(e){}
 }
 function updateLine(pair){
@@ -356,10 +396,11 @@ function setToast(text,type){toastEl.textContent=text;toastEl.className='toast'+
 function finishRound(){
   clearInterval(timerId);const secs=Math.floor((Date.now()-round.start)/1000);const attempts=round.right+round.wrong;const acc=attempts?Math.round(round.right/attempts*100):100;
   kpisEl.innerHTML=`<div class="kpi"><b>${fmt(secs)}</b><span>用时</span></div><div class="kpi"><b>${acc}%</b><span>正确率</span></div><div class="kpi"><b>${round.maxCombo}</b><span>最高连击</span></div><div class="kpi"><b>${totalScore}</b><span>总分</span></div>`;
-  reviewEl.innerHTML=pairs.map(p=>`<li><b>${p.a} → ${p.b}</b><small>${p.tip}</small>${p.trap?`<em>⚠️ 易错提醒：${p.trap}</em>`:''}</li>`).join('');
+  reviewEl.innerHTML=pairs.map(p=>`<li style="background:var(--card);border-left:3px solid var(--pink);border-radius:8px;padding:10px;font-size:13px;line-height:1.5;"><b style="color:var(--blue);display:block;margin-bottom:4px;">${p.a} → ${p.b}</b><small style="color:var(--text-dim);display:block;font-size:12px;">${p.tip}</small>${p.trap?`<em style="display:block;font-style:normal;color:#fca5a5;font-size:12px;margin-top:6px;background:rgba(248,113,113,.1);padding:4px 6px;border-radius:4px;">⚠️ 易错提醒：${p.trap}</em>`:''}</li>`).join('');
   overlay.classList.remove('hide');
 }
 
+/* --- 大纲式知识库渲染 --- */
 function renderLibrary(){
   let html='';
   const groups=[
@@ -369,7 +410,28 @@ function renderLibrary(){
     {title:'四、文学常识',keys:['lit_cn_anc','lit_cn_mod','lit_world'],names:['4.1 中国古代文学','4.2 中国现代文学','4.3 外国文学常识']},
     {title:'五、艺术常识',keys:['art_paint','art_callig','art_sculpt','art_craft','art_arch','art_music','art_opera','art_movie'],names:['5.1 绘画','5.2 文字与书法','5.3 雕塑','5.4 手工艺','5.5 建筑','5.6 音乐','5.7 中国戏曲','5.8 电影']}
   ];
-  groups.forEach(g=>{html+=`<div class="cat-title">${g.title}</div>`;g.keys.forEach((key,index)=>{const items=DATA.filter(d=>d.t===key);if(items.length===0)return;html+=`<div class="cat-sub">${g.names[index]}</div><ul class="review" style="margin-bottom:12px;">`;items.forEach(item=>{html+=`<li style="border-left-color:#3b82f6;"><b>${item.a} → ${item.b}</b><small>${item.tip}</small>${item.trap?`<em>⚠️ 易错：${item.trap}</em>`:''}</li>`});html+=`</ul>`})});
+  
+  groups.forEach(g=>{
+    html += `<div class="lib-h1">${g.title}</div>`;
+    g.keys.forEach((key,index)=>{
+      const items=DATA.filter(d=>d.t===key);
+      if(items.length===0) return;
+      html += `<div class="lib-h2">${g.names[index]}</div>`;
+      html += `<ul style="list-style:none; padding:0; margin:0 0 10px 0;">`;
+      items.forEach(item=>{
+        html += `
+          <li class="lib-item">
+            <div class="lib-content">
+              <b>${item.a}</b> → ${item.b}
+              <div style="margin-top:4px; color:var(--text-dim);">${item.tip}</div>
+              ${item.trap ? `<span class="lib-trap">⚠️ 易错：${item.trap}</span>` : ''}
+            </div>
+          </li>
+        `;
+      });
+      html += `</ul>`;
+    });
+  });
   libContent.innerHTML=html;
 }
 
