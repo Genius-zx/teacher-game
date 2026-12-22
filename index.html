@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>文化配对</title>
+<title>教资·文化素养 触屏配对</title>
 <style>
   :root {
     --pink-main: #ff8eb6; --blue-main: #87ceeb;
@@ -44,7 +44,6 @@
   .toast{margin-top:16px;padding:11px 13px;border-radius:11px;min-height:48px;display:flex;align-items:center;font-size:0.85rem;line-height:1.55;background:var(--toast-bg);border:1px solid var(--line);color:var(--text-dim);transition:.2s;box-shadow:0 4px 10px var(--shadow);}
   .toast.ok{background:var(--blue-light);border-color:var(--blue-main);color:var(--blue-main);}
   .toast.bad{background:rgba(248,113,113,.1);border-color:#f87171;color:#f87171;}
-  
   .overlay{position:fixed;inset:0;z-index:50;padding:16px;background:rgba(0,0,0,.4);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;}
   body.dark-mode .overlay{background:rgba(0,0,0,.7);}
   .overlay.hide{display:none;}
@@ -52,11 +51,9 @@
   .modal-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-shrink:0;}
   .modal h2{margin:0;font-size:1.15rem;color:var(--pink-main);}
   .close-btn{background:none;border:none;color:var(--text-dim);font-size:1.5rem;cursor:pointer;padding:0;line-height:1;}
-  
   .search-box { display:flex; margin-bottom:12px; gap:8px; }
   .search-input { flex:1; padding:10px 14px; border-radius:10px; border:1px solid var(--line); background:var(--card); color:var(--text); font-size:0.9rem; outline:none; box-shadow:inset 0 2px 4px rgba(0,0,0,0.02); }
   .search-input:focus { border-color:var(--pink-main); }
-
   .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:16px;flex-shrink:0;}
   .kpi{background:var(--card);border-radius:10px;padding:8px 4px;text-align:center;border:1px solid var(--line);box-shadow:0 2px 5px var(--shadow);}
   .kpi b{display:block;font-size:1.1rem;color:var(--blue-main);}
@@ -64,7 +61,6 @@
   .scroll-area{flex:1;overflow-y:auto;padding-right:6px;}
   .scroll-area::-webkit-scrollbar{width:8px;}
   .scroll-area::-webkit-scrollbar-thumb{background:var(--pink-light);border-radius:4px;}
-
   .lib-section{margin-bottom:12px;}
   .lib-h1-btn{width:100%;text-align:left;background:var(--pink-light);color:var(--text);border:1px solid var(--line);padding:12px;border-radius:10px;font-size:1rem;font-weight:bold;cursor:pointer;display:flex;justify-content:space-between;align-items:center;transition:var(--transition);box-shadow:0 2px 5px var(--shadow);}
   .lib-h1-btn.active{background:var(--pink-main);color:#fff;border-color:transparent;}
@@ -73,14 +69,12 @@
   .lib-content-wrapper{display:none;padding:10px 0;}
   .lib-content-wrapper.show{display:block;animation:fadeIn 0.3s ease;}
   @keyframes fadeIn{from{opacity:0;transform:translateY(-5px);}to{opacity:1;transform:translateY(0);}}
-
   .kb-card { background: var(--card); border:1px solid var(--line); border-radius:10px; margin-bottom:10px; box-shadow:0 2px 8px var(--shadow); overflow:hidden; transition:var(--transition); }
   .kb-card:hover { border-color: var(--pink-main); }
   .kb-summary { padding:12px 15px; cursor:pointer; display:flex; justify-content:space-between; align-items:center; background:linear-gradient(90deg, var(--pink-light) 0%, transparent 100%); }
   .kb-summary b { color: var(--pink-main); font-size:0.95rem; }
   .kb-detail { display:none; padding:0 15px 15px 15px; border-top:1px dashed var(--line); }
   .kb-detail.show { display:block; animation:fadeIn 0.2s ease; }
-  
   .detail-row { display:flex; margin-top:12px; gap:12px; font-size:0.85rem; line-height:1.6; }
   .detail-label { flex-shrink:0; width:70px; color:var(--blue-main); font-weight:bold; }
   .detail-content { flex:1; color:var(--text); }
@@ -88,18 +82,16 @@
   body.dark-mode .detail-trap{color:#feb2b2;background:rgba(245,101,101,0.2);}
   .detail-ext { margin-top:10px; padding:8px 10px; background:rgba(56,189,248,0.1); border-left:3px solid #38bdf8; border-radius:4px; font-size:0.8rem; color:#0284c7; line-height:1.5; }
   body.dark-mode .detail-ext{color:#7dd3fc;background:rgba(56,189,248,0.2);}
-
   .arrow{font-size:0.75rem;transition:transform 0.3s;color:var(--text-dim);}
   .active .arrow{transform:rotate(180deg);color:#fff;}
   .no-result { text-align:center; color:var(--text-dim); padding:40px 20px; font-size:0.95rem; }
-
   @media (max-width:600px){.board{gap:20px;}.card{font-size:0.85rem;padding:9px 6px;min-height:54px;}.brand{font-size:0.95rem;}.tab{font-size:0.7rem;padding:4px 7px;}.grid{grid-template-columns:repeat(2,1fr);}.modal{padding:16px;max-height:95vh;}}
 </style>
 </head>
 <body class="light-mode">
 <div class="wrap">
   <div class="hud">
-    <div class="brand">🎓<i>文化知识</i> 配对</div>
+    <div class="brand">🎓 教资·<i>文化素养</i> 配对</div>
     <div class="stats">
       <div class="stat">得分<b id="score">0</b></div>
       <div class="stat">连击<b id="combo">0</b></div>
@@ -134,9 +126,9 @@
 
 <div class="overlay hide" id="libOverlay">
   <div class="modal">
-    <div class="modal-header"><h2>📖 知识归纳</h2><button class="close-btn" id="libClose">×</button></div>
+    <div class="modal-header"><h2>📖 考纲全归纳</h2><button class="close-btn" id="libClose">×</button></div>
     <div class="search-box">
-      <input type="text" id="searchInput" class="search-input" placeholder="搜索知识点、人物、成语... (如:农政全书/诗圣/淝水之战)" />
+      <input type="text" id="searchInput" class="search-input" placeholder="搜索知识点、人物、成语... (如:白令海峡/苏伊士/诗圣/淝水之战)" />
     </div>
     <div class="scroll-area" id="libContent"></div>
   </div>
@@ -144,16 +136,15 @@
 
 <script>
 /* =========================================================
-   题库：解析全面升级（包含成书背景、地位、核心内容）
+   题库：全部条目保持“核心考点 + 易混辨析 + 深度扩展”三段式
+   新增/重点条目已按你的要求详细展开
    ========================================================= */
 const DATA = [
   /* ===== 中国史 ===== */
-  // 远古
   {t:'cn_his', a:'元谋人', b:'境内已知最早古人类', tip:'距今约170万年，云南元谋，使用打制石器。', trap:'北京人距今70-20万年，使用天然火；山顶洞人距今3万年，人工取火。', ext:'旧石器时代三个代表，按时间顺序排列。'},
   {t:'cn_his', a:'河姆渡居民', b:'长江流域·水稻·干栏式', tip:'长江流域，种植水稻，住干栏式房屋。', trap:'黄河流域的半坡居民种粟（小米），住半地穴式房屋，彩陶为代表。', ext:'南稻北粟体现了因地制宜。'},
   {t:'cn_his', a:'炎黄部落', b:'华夏族形成', tip:'炎帝和黄帝部落联盟，形成日后的华夏族（汉族前身）。', trap:'不是大禹建立夏朝。', ext:'炎黄子孙的由来。'},
   {t:'cn_his', a:'尧舜禹', b:'禅让制', tip:'原始社会末期，推举贤能者为首领的制度。', trap:'启继位开启了世袭制，代替了禅让制。', ext:'禅让制是“公天下”的体现。'},
-  // 夏商周
   {t:'cn_his', a:'夏朝', b:'第一个奴隶制王朝', tip:'禹建立，启继位开启世袭制。', trap:'秦朝是第一个统一的中央集权封建王朝。', ext:'二里头文化遗址为夏朝提供考古依据。'},
   {t:'cn_his', a:'商朝', b:'甲骨文·司母戊鼎·四羊方尊', tip:'甲骨文是我国已知最早的成熟文字。司母戊鼎是目前世界上出土最重的青铜器。四羊方尊是青铜器精品。', trap:'甲骨文研究成就最高的是罗振玉、王国维等。', ext:'商朝政治特点是神权与王权结合。'},
   {t:'cn_his', a:'西周', b:'分封制·宗法制', tip:'分封制（诸侯对天子有义务）；宗法制（核心是嫡长子继承制）。', trap:'秦朝废分封行郡县。', ext:'宗法制影响了中国几千年的家族观念。'},
@@ -165,7 +156,6 @@ const DATA = [
   {t:'cn_his', a:'墨子', b:'墨家·兼爱非攻尚贤', tip:'主张兼爱、非攻、尚贤。', trap:'不是儒家。', ext:'墨家代表下层劳动者利益。'},
   {t:'cn_his', a:'韩非', b:'法家·法治·中央集权', tip:'法家集大成者，主张以法治国，建立中央集权专制统治。', trap:'不是儒家。', ext:'韩非的思想被秦始皇采纳。'},
   {t:'cn_his', a:'孙武', b:'《孙子兵法》', tip:'春秋时期兵圣，著《孙子兵法》。', trap:'不是孙膑（《孙膑兵法》）。', ext:'《孙子兵法》是世界上最早的兵书。'},
-  // 秦汉
   {t:'cn_his', a:'秦朝', b:'第一个统一多民族封建国家', tip:'秦始皇统一六国，确立皇帝制、三公九卿制、郡县制，统一文字（小篆）、货币（圆形方孔半两钱）、度量衡。', trap:'不是夏朝。', ext:'修长城、灵渠。'},
   {t:'cn_his', a:'陈胜吴广起义', b:'第一次大规模农民起义', tip:'秦末爆发，是我国历史上第一次大规模农民起义。', trap:'不是太平天国运动。', ext:'“王侯将相宁有种乎”。'},
   {t:'cn_his', a:'文景之治', b:'西汉初年治世', tip:'汉文帝、汉景帝时期，轻徭薄赋，与民休息。', trap:'不是光武中兴（东汉）。', ext:'为汉武帝大一统奠定基础。'},
@@ -174,25 +164,28 @@ const DATA = [
   {t:'cn_his', a:'蔡伦', b:'改进造纸术', tip:'东汉蔡伦改进造纸术，制成“蔡侯纸”。', trap:'不是发明造纸术（西汉已有麻纸）。', ext:'造纸术是中国四大发明之一。'},
   {t:'cn_his', a:'张仲景', b:'医圣·《伤寒杂病论》', tip:'东汉名医，著《伤寒杂病论》，被尊为“医圣”。', trap:'华佗发明麻沸散、五禽戏。', ext:'奠定了中医临床学基础。'},
   {t:'cn_his', a:'华佗', b:'麻沸散·五禽戏', tip:'东汉名医，发明麻沸散（全身麻醉），创五禽戏。', trap:'不是张仲景。', ext:'五禽戏：虎、鹿、熊、猿、鸟。'},
-  // 三国两晋南北朝
   {t:'cn_his', a:'赤壁之战', b:'奠定三国鼎立基础', tip:'孙刘联军击败曹操，奠定三国鼎立基础。', trap:'不是巨鹿之战。', ext:'留下了草船借箭等典故。'},
+  {t:'cn_his', a:'官渡之战', b:'曹操统一北方基础', tip:'200年，曹操以少胜多击败袁绍，为统一北方奠定基础。', trap:'易错：不是赤壁之战；赤壁之战奠定三国鼎立基础。', ext:'相关考点：曹操“挟天子以令诸侯”。'},
+  {t:'cn_his', a:'巨鹿之战', b:'项羽破秦主力', tip:'秦末项羽以少胜多击败秦军主力，留下“破釜沉舟”典故。', trap:'易错：不是赤壁之战。', ext:'相关考点：巨鹿之战加速秦朝灭亡。'},
+  {t:'cn_his', a:'淝水之战', b:'东晋以少胜多·前秦衰败', tip:'383年，东晋以少胜多击败前秦，留下“投鞭断流”“草木皆兵”“风声鹤唳”等成语，前秦此后衰败，北方再度分裂。', trap:'易错：不是赤壁之战（奠定三国鼎立）；不是官渡之战（曹操统一北方基础）。', ext:'相关考点：以少胜多战役还有巨鹿之战、官渡之战、赤壁之战、淝水之战。'},
   {t:'cn_his', a:'北魏孝文帝改革', b:'推行汉化·民族交融', tip:'迁都洛阳，改汉姓、穿汉服、说汉话，促进民族交融。', trap:'不是商鞅变法。', ext:'为隋唐大一统奠定基础。'},
   {t:'cn_his', a:'祖冲之', b:'圆周率小数点后第七位', tip:'南朝数学家，精确计算圆周率到小数点后第七位。', trap:'不是张衡。', ext:'专著《缀术》。'},
   {t:'cn_his', a:'贾思勰', b:'《齐民要术》', tip:'北魏农学家，著《齐民要术》，是我国现存最早最完整的农书。', trap:'不是徐光启《农政全书》。', ext:'总结了黄河中下游农牧业经验。'},
   {t:'cn_his', a:'王羲之', b:'书圣·《兰亭集序》', tip:'东晋书法家，被誉为“书圣”，代表作《兰亭集序》（天下第一行书）。', trap:'画圣是吴道子。', ext:'《兰亭集序》被称为天下第一行书。'},
-  // 隋唐
   {t:'cn_his', a:'隋文帝', b:'统一全国·开创科举制', tip:'隋文帝统一全国，开始分科考试（科举制萌芽）。', trap:'隋炀帝设进士科（正式形成）。', ext:'隋朝定都长安。'},
   {t:'cn_his', a:'唐太宗', b:'贞观之治', tip:'唐太宗李世民时期，政治清明，出现“贞观之治”。', trap:'不是开元盛世（唐玄宗）。', ext:'完善三省六部制。'},
   {t:'cn_his', a:'武则天', b:'我国唯一女皇帝', tip:'改国号为周，是我国历史上唯一的女皇帝。', trap:'不是慈禧。', ext:'“政启开元，治宏贞观”。'},
   {t:'cn_his', a:'唐玄宗', b:'开元盛世', tip:'唐玄宗前期，任用贤能，出现“开元盛世”。', trap:'不是贞观之治。', ext:'后期爆发安史之乱。'},
+  {t:'cn_his', a:'安史之乱', b:'唐朝由盛转衰', tip:'755年安禄山、史思明发动叛乱，唐朝由盛转衰，藩镇割据加剧。', trap:'易错：不是黄巢起义；黄巢起义加速唐朝灭亡。', ext:'相关考点：安史之乱后经济重心南移开始。'},
+  {t:'cn_his', a:'黄巢起义', b:'加速唐朝灭亡', tip:'唐末黄巢起义沉重打击唐朝统治，加速唐朝灭亡。', trap:'易错：不是安史之乱（由盛转衰）。', ext:'相关考点：“冲天香阵透长安，满城尽带黄金甲”。'},
   {t:'cn_his', a:'隋朝大运河', b:'洛阳为中心·北涿郡南余杭', tip:'隋炀帝开凿，以洛阳为中心，北抵涿郡，南至余杭。', trap:'不是以长安为中心。', ext:'沟通五大水系。'},
   {t:'cn_his', a:'文成公主入藏', b:'唐蕃和亲', tip:'唐太宗时期，文成公主入藏与松赞干布和亲，促进汉藏交流。', trap:'不是昭君出塞。', ext:'唐实行开明的民族政策。'},
   {t:'cn_his', a:'玄奘西行', b:'天竺·《大唐西域记》', tip:'唐太宗时期，玄奘西行天竺（印度）取经，著《大唐西域记》。', trap:'法显著《佛国记》。', ext:'《大唐西域记》是研究中亚南亚历史地理的重要文献。'},
   {t:'cn_his', a:'鉴真东渡', b:'日本', tip:'唐玄宗时期，鉴真六次东渡日本，传播佛法。', trap:'不是玄奘。', ext:'鉴真在日本主持修建唐招提寺。'},
   {t:'cn_his', a:'唐诗', b:'诗仙李白·诗圣杜甫·白居易', tip:'李白（诗仙，浪漫），杜甫（诗圣，现实），白居易（通俗易懂）。', trap:'不是宋词。', ext:'唐代是诗歌的黄金时代。'},
   {t:'cn_his', a:'火药', b:'唐代发明', tip:'火药在唐代发明，唐末用于军事。', trap:'不是汉代。', ext:'四大发明之一。'},
-  // 宋元
   {t:'cn_his', a:'陈桥兵变', b:'赵匡胤建立北宋', tip:'赵匡胤陈桥兵变黄袍加身，建立北宋，定都东京（开封）。', trap:'不是朱元璋。', ext:'实行重文轻武政策。'},
+  {t:'cn_his', a:'杯酒释兵权', b:'宋太祖加强中央集权', tip:'宋太祖赵匡胤通过杯酒释兵权解除大将兵权，加强中央集权。', trap:'易错：不是朱元璋。', ext:'相关考点：北宋重文轻武，削弱武将权力。'},
   {t:'cn_his', a:'活字印刷术', b:'毕昇发明', tip:'北宋毕昇发明活字印刷术。', trap:'不是雕版印刷。', ext:'大大提高了印刷效率。'},
   {t:'cn_his', a:'指南针', b:'北宋用于航海', tip:'战国时期发明司南，北宋时期指南针开始用于航海。', trap:'不是唐代。', ext:'促进了远洋航行。'},
   {t:'cn_his', a:'沈括', b:'《梦溪笔谈》', tip:'北宋科学家，著《梦溪笔谈》，记载了活字印刷术等。', trap:'不是宋应星（天工开物）。', ext:'被称为“中国科学史上的坐标”。'},
@@ -201,7 +194,6 @@ const DATA = [
   {t:'cn_his', a:'宣政院', b:'元朝管辖西藏', tip:'元朝设宣政院管辖西藏，标志西藏正式纳入中央管辖。', trap:'不是清朝。', ext:'还设澎湖巡检司管辖台湾。'},
   {t:'cn_his', a:'黄道婆', b:'推广棉纺织技术', tip:'元朝黄道婆推广棉纺织技术，改进纺织工具。', trap:'不是嫘祖（养蚕）。', ext:'松江成为棉纺织业中心。'},
   {t:'cn_his', a:'关汉卿', b:'《窦娥冤》', tip:'元曲四大家之一，代表作《窦娥冤》。', trap:'不是汤显祖（明朝）。', ext:'元曲是元代文学的代表。'},
-  // 明清
   {t:'cn_his', a:'明太祖', b:'废丞相·设三司', tip:'朱元璋废除丞相，权分六部；设三司分管地方。', trap:'不是明成祖设内阁。', ext:'君主专制空前加强。'},
   {t:'cn_his', a:'明成祖', b:'设内阁', tip:'明成祖朱棣设立内阁，作为皇帝顾问。', trap:'不是废丞相。', ext:'迁都北京。'},
   {t:'cn_his', a:'郑和下西洋', b:'七下西洋', tip:'明成祖时期，郑和七下西洋，最远到达非洲东海岸和红海沿岸。', trap:'不是哥伦布发现美洲。', ext:'是世界航海史上的壮举。'},
@@ -214,8 +206,6 @@ const DATA = [
   {t:'cn_his', a:'驻藏大臣', b:'清朝巩固边疆', tip:'清朝设驻藏大臣，与达赖、班禅共同管理西藏。', trap:'不是元朝宣政院。', ext:'还设伊犁将军管辖新疆。'},
   {t:'cn_his', a:'闭关锁国', b:'清朝外交政策', tip:'清朝实行闭关锁国，仅留广州一处通商。', trap:'不是改革开放。', ext:'导致中国逐渐落后于世界。'},
   {t:'cn_his', a:'四大名著', b:'三国·水浒·西游·红楼', tip:'明清小说代表：《三国演义》《水浒传》《西游记》《红楼梦》。', trap:'不是四大谴责小说。', ext:'《红楼梦》是古典小说巅峰。'},
-
-  /* ===== 近现代史 ===== */
   {t:'cn_his', a:'鸦片战争', b:'《南京条约》', tip:'1840-1842年，签订《南京条约》（第一个不平等条约），中国开始沦为半殖民地半封建社会。', trap:'不是《马关条约》。', ext:'中国近代史的开端。'},
   {t:'cn_his', a:'第二次鸦片战争', b:'英法联军·火烧圆明园', tip:'1856-1860年，英法联军火烧圆明园，签订《天津条约》《北京条约》。', trap:'不是八国联军。', ext:'半殖民地化程度进一步加深。'},
   {t:'cn_his', a:'太平天国运动', b:'规模最大农民起义', tip:'洪秀全领导，颁布《天朝田亩制度》，洪仁玕提出《资政新篇》（第一个资本主义色彩方案）。', trap:'不是义和团运动。', ext:'沉重打击了清朝统治。'},
@@ -239,8 +229,6 @@ const DATA = [
   {t:'cn_his', a:'抗日战争胜利', b:'完全胜利的民族解放战争', tip:'1945年胜利，是近代以来中国人民第一次取得完全胜利的民族解放战争。', trap:'不是解放战争。', ext:'台湾光复。'},
   {t:'cn_his', a:'重庆谈判', b:'《双十协定》', tip:'1945年，签署《双十协定》。', trap:'不是停战协定。', ext:'蒋介石撕毁协定。'},
   {t:'cn_his', a:'解放战争', b:'三大战役', tip:'1946年爆发，三大战役（辽沈、淮海、平津）基本消灭国民党主力。', trap:'不是抗日。', ext:'1949年渡江战役解放南京。'},
-
-  /* ===== 现代史 ===== */
   {t:'cn_his', a:'开国大典', b:'中华人民共和国成立', tip:'1949年标志中华人民共和国成立，新民主主义革命胜利。', trap:'不是1949年9月政协。', ext:'10月1日国庆节。'},
   {t:'cn_his', a:'土地改革', b:'废除封建地主土地所有制', tip:'1950-1952年，废除封建地主土地所有制。', trap:'不是三大改造。', ext:'农民成为土地主人。'},
   {t:'cn_his', a:'抗美援朝', b:'保家卫国', tip:'1950-1953年，抗美援朝，保家卫国。', trap:'不是越南战争。', ext:'彭德怀指挥。'},
@@ -259,7 +247,7 @@ const DATA = [
   {t:'cn_his', a:'袁隆平', b:'杂交水稻', tip:'培育杂交水稻。', trap:'不是屠呦呦。', ext:'杂交水稻之父。'},
   {t:'cn_his', a:'屠呦呦', b:'青蒿素·诺贝尔奖', tip:'发现青蒿素获诺贝尔奖。', trap:'不是袁隆平。', ext:'2015年获奖。'},
 
-  /* ===== 世界古代史 ===== */
+  /* ===== 世界史 ===== */
   {t:'world_his', a:'古埃及', b:'尼罗河流域·金字塔', tip:'位于尼罗河流域，文明代表金字塔、狮身人面像、象形文字、太阳历。', trap:'不是两河流域。', ext:'金字塔是法老陵墓。'},
   {t:'world_his', a:'古巴比伦', b:'《汉谟拉比法典》', tip:'位于两河流域，《汉谟拉比法典》是世界上现存最早较为完整的成文法典，创造楔形文字。', trap:'不是古罗马。', ext:'法典刻在石柱上。'},
   {t:'world_his', a:'古印度', b:'种姓制度·佛教', tip:'位于印度河、恒河流域，实行种姓制度，创立佛教，创始人释迦牟尼。', trap:'不是古埃及。', ext:'种姓：婆罗门、刹帝利、吠舍、首陀罗。'},
@@ -268,8 +256,6 @@ const DATA = [
   {t:'world_his', a:'西欧中世纪', b:'封君封臣·庄园', tip:'西欧实行封君封臣制度，教会神权占据统治地位，庄园是西欧基本经济单位。', trap:'不是资本主义。', ext:'城市兴起出现市民阶层，大学兴起。'},
   {t:'world_his', a:'阿拉伯文明', b:'东西方文化交流使者', tip:'阿拉伯人充当东西方文化交流使者，改造传播阿拉伯数字，《天方夜谭》。', trap:'不是古希腊。', ext:'阿拉伯数字源自印度。'},
   {t:'world_his', a:'古代美洲文明', b:'玛雅·阿兹特克·印加', tip:'包含玛雅文明、阿兹特克文明、印加文明。', trap:'不是古埃及。', ext:'玛雅文明有金字塔。'},
-
-  /* ===== 世界现代史 ===== */
   {t:'world_his', a:'俄国十月革命', b:'第一个社会主义国家', tip:'1917年，人类历史上第一次取得胜利的社会主义革命，建立第一个社会主义国家。', trap:'不是巴黎公社。', ext:'列宁领导。'},
   {t:'world_his', a:'第一次世界大战', b:'萨拉热窝事件·凡尔赛体系', tip:'1914-1918年，萨拉热窝事件为导火线，战后形成凡尔赛—华盛顿体系。', trap:'不是二战。', ext:'帝国主义分赃战争。'},
   {t:'world_his', a:'罗斯福新政', b:'国家干预经济', tip:'1933年，美国罗斯福新政开创国家干预经济新模式，应对经济大危机。', trap:'不是计划经济。', ext:'德日走上法西斯道路。'},
@@ -354,7 +340,7 @@ const DATA = [
   {t:'sci', a:'弗莱明', b:'青霉素', tip:'弗莱明发现青霉素。', trap:'不是居里夫人。', ext:'第三次科技革命。'},
   {t:'sci', a:'沃森和克里克', b:'DNA双螺旋结构', tip:'沃森和克里克发现DNA双螺旋结构。', trap:'不是孟德尔。', ext:'第三次科技革命。'},
 
-  /* ===== 科学常识 ===== */
+  /* ===== 科学常识（物理/化学/生物/地理） ===== */
   {t:'sci_common', a:'参照物', b:'运动状态判断', tip:'参照物选取不同物体运动状态判断可能不同。', trap:'不是绝对静止。', ext:'机械运动。'},
   {t:'sci_common', a:'速度公式', b:'路程除以时间', tip:'速度等于路程除以时间。', trap:'不是路程乘时间。', ext:'机械运动。'},
   {t:'sci_common', a:'声音产生', b:'物体振动', tip:'声音由物体振动产生。', trap:'不是由空气产生。', ext:'声学。'},
@@ -384,18 +370,19 @@ const DATA = [
   {t:'sci_common', a:'连通器', b:'茶壶·船闸', tip:'连通器原理应用于茶壶船闸。', trap:'不是吸盘。', ext:'力学。'},
   {t:'sci_common', a:'大气压强', b:'马德堡半球实验', tip:'大气压强存在马德堡半球实验，托里拆利实验测出大气压值。', trap:'不是牛顿。', ext:'力学。'},
   {t:'sci_common', a:'流体压强', b:'流速大位置压强小', tip:'流体流速大位置压强小。', trap:'不是流速大压强大。', ext:'力学。'},
+  {t:'sci_common', a:'杠杆平衡条件', b:'动力×动力臂=阻力×阻力臂', tip:'杠杆平衡条件：动力×动力臂=阻力×阻力臂。', trap:'易错：不是动力+动力臂。', ext:'相关考点：省力杠杆费距离，费力杠杆省距离，等臂杠杆不省力不费距离。'},
   {t:'sci_common', a:'内能改变', b:'做功·热传递', tip:'物体内能改变方式做功和热传递。', trap:'不是只有做功。', ext:'热学。'},
   {t:'sci_common', a:'吸热', b:'熔化·汽化·升华', tip:'熔化汽化升华吸热。', trap:'凝华放热。', ext:'热学。'},
   {t:'sci_common', a:'放热', b:'凝固·液化·凝华', tip:'凝固液化凝华放热。', trap:'熔化吸热。', ext:'热学。'},
   {t:'sci_common', a:'晶体熔化', b:'有固定熔点', tip:'晶体熔化有固定熔点。', trap:'非晶体没有。', ext:'热学。'},
   {t:'sci_common', a:'比热容', b:'物质吸热能力', tip:'比热容反映物质吸热能力。', trap:'不是放热。', ext:'热学。'},
   {t:'sci_common', a:'热机', b:'内能转化为机械能', tip:'热机将内能转化为机械能。', trap:'不是机械能转化为内能。', ext:'热学。'},
-  {t:'sci_common', a:'电荷', b:'正负电荷·同斥异吸', tip:'电荷分正电荷负电荷，同种电荷相斥异种相吸。', trap:'不是同吸异斥。', ext:'电学。'},
+  {t:'sci_common', a:'电荷', b:'正负电荷·同斥异吸', tip:'电荷分正电荷负电荷，同种电荷相斥异种电荷相吸。', trap:'不是同吸异斥。', ext:'电学。'},
   {t:'sci_common', a:'导体绝缘体', b:'容易导电与不容易导电', tip:'导体容易导电，绝缘体不容易导电。', trap:'不是绝对不导电。', ext:'电学。'},
   {t:'sci_common', a:'串联电路', b:'电流处处相等', tip:'串联电路电流处处相等。', trap:'不是电压相等。', ext:'电学。'},
   {t:'sci_common', a:'并联电路', b:'各支路电压相等', tip:'并联电路各支路电压相等。', trap:'不是电流相等。', ext:'电学。'},
-  {t:'sci_common', a:'欧姆定律', b:'电流等于电压除以电阻', tip:'欧姆定律电流等于电压除以电阻。', trap:'不是电压乘电阻。', ext:'电学。'},
-  {t:'sci_common', a:'焦耳定律', b:'电流热效应', tip:'焦耳定律解释电流热效应。', trap:'不是磁效应。', ext:'电学。'},
+  {t:'sci_common', a:'欧姆定律', b:'I=U/R', tip:'欧姆定律：导体中电流与电压成正比，与电阻成反比，I=U/R。', trap:'易错：不是U=IR就表示电阻与电压成正比；电阻是导体本身属性。', ext:'相关考点：串联分压，并联分流。'},
+  {t:'sci_common', a:'焦耳定律', b:'Q=I²Rt', tip:'焦耳定律：电流通过导体产生的热量Q=I²Rt。', trap:'易错：不是Q=UIt（那是电功）。', ext:'相关考点：电热器利用电流热效应；保险丝利用电流热效应熔断。'},
   {t:'sci_common', a:'测电笔', b:'辨别火线', tip:'测电笔辨别火线。', trap:'不是零线。', ext:'电学。'},
   {t:'sci_common', a:'保险丝', b:'电流过大时熔断', tip:'保险丝在电流过大时熔断。', trap:'不是电流过小。', ext:'电学。'},
   {t:'sci_common', a:'奥斯特', b:'电流磁效应', tip:'奥斯特发现电流磁效应。', trap:'不是法拉第。', ext:'电磁学。'},
@@ -415,7 +402,8 @@ const DATA = [
   {t:'sci_common', a:'稀有气体', b:'通电发光·霓虹灯', tip:'稀有气体通电发光可做霓虹灯。', trap:'不是氮气。', ext:'化学。'},
   {t:'sci_common', a:'水组成', b:'氢氧元素组成', tip:'水由氢氧元素组成，电解水生成氢气和氧气。', trap:'不是氢气氧气混合。', ext:'化学。'},
   {t:'sci_common', a:'硬水软水', b:'肥皂水区分', tip:'硬水含钙镁离子多，肥皂水区分硬水软水，煮沸可以降低水硬度。', trap:'不是蒸馏。', ext:'化学。'},
-  {t:'sci_common', a:'金属活动性顺序', b:'钾钙钠镁铝锌铁锡铅氢铜汞银铂金', tip:'排在氢前金属可以置换酸中氢气，排在前面金属可置换后面金属盐溶液。', trap:'不是所有金属。', ext:'化学。'},
+  {t:'sci_common', a:'金属活动性顺序', b:'K Ca Na Mg Al Zn Fe Sn Pb (H) Cu Hg Ag Pt Au', tip:'金属活动性顺序：钾钙钠镁铝锌铁锡铅氢铜汞银铂金；排在氢前的金属能置换酸中的氢，排在前面的金属能置换后面金属的盐溶液。', trap:'易错：不是所有金属都能置换酸中氢；铜、汞、银等排在氢后不能。', ext:'相关考点：湿法炼铜“曾青得铁则化为铜”。'},
+  {t:'sci_common', a:'酸碱中和反应', b:'酸+碱→盐+水', tip:'酸碱中和反应生成盐和水，如NaOH+HCl=NaCl+H₂O。', trap:'易错：不是所有反应都生成沉淀。', ext:'相关考点：改良酸性土壤用熟石灰；胃酸过多可用小苏打或氢氧化铝。'},
   {t:'sci_common', a:'铁生锈', b:'氧化铁', tip:'铁在潮湿空气中生锈，铁锈主要成分氧化铁。', trap:'不是氧化亚铁。', ext:'化学。'},
   {t:'sci_common', a:'铝抗腐蚀', b:'致密氧化膜', tip:'铝表面易形成致密氧化膜抗腐蚀。', trap:'不是铁。', ext:'化学。'},
   {t:'sci_common', a:'酸碱pH', b:'酸性<7·碱性>7', tip:'酸性物质pH小于7，碱性物质pH大于7，中性pH等于7。', trap:'不是酸性>7。', ext:'化学。'},
@@ -452,8 +440,10 @@ const DATA = [
   {t:'sci_common', a:'植物五大组织', b:'保护·营养·输导·分生·机械', tip:'植物五大组织保护组织、营养组织、输导组织、分生组织、机械组织。', trap:'不是人体组织。', ext:'生物。'},
   {t:'sci_common', a:'人体四大组织', b:'上皮·肌肉·神经·结缔', tip:'人体四大组织上皮组织、肌肉组织、神经组织、结缔组织。', trap:'不是植物组织。', ext:'生物。'},
   {t:'sci_common', a:'植物六大器官', b:'根茎叶·花果实种子', tip:'绿色开花植物六大器官根、茎、叶为营养器官，花、果实、种子为生殖器官。', trap:'不是动物器官。', ext:'生物。'},
-  {t:'sci_common', a:'光合作用', b:'原料二氧化碳和水', tip:'光合作用在叶绿体进行，原料二氧化碳和水，产物有机物和氧气，储存能量。', trap:'不是呼吸作用。', ext:'生物。'},
-  {t:'sci_common', a:'呼吸作用', b:'分解有机物释放能量', tip:'呼吸作用在线粒体进行，分解有机物释放能量，所有活细胞时刻进行。', trap:'不是光合作用。', ext:'生物。'},
+  {t:'sci_common', a:'光合作用', b:'叶绿体·原料CO₂和H₂O·产物有机物和O₂', tip:'光合作用在叶绿体进行，原料是二氧化碳和水，产物是有机物和氧气，条件是光，储存能量。', trap:'易错：呼吸作用在线粒体，分解有机物释放能量，所有活细胞时刻进行。', ext:'相关考点：光合作用维持碳氧平衡；合理密植、间作套种提高光合效率。'},
+  {t:'sci_common', a:'呼吸作用', b:'线粒体·分解有机物释放能量', tip:'呼吸作用在线粒体进行，分解有机物释放能量，所有活细胞时刻进行。', trap:'易错：不是光合作用；光合作用只在有叶绿体的细胞且需要光。', ext:'相关考点：低温、干燥、降低氧浓度可抑制呼吸作用，用于粮食储藏。'},
+  {t:'sci_common', a:'血液成分', b:'血浆·红细胞·白细胞·血小板', tip:'血液由血浆和血细胞组成，红细胞运输氧，白细胞吞噬病菌，血小板止血凝血。', trap:'易错：红细胞含血红蛋白，不是白细胞。', ext:'相关考点：贫血与红细胞/血红蛋白有关；炎症与白细胞有关；凝血与血小板有关。'},
+  {t:'sci_common', a:'动脉血与静脉血', b:'含氧量高与低', tip:'动脉血含氧丰富、颜色鲜红；静脉血含氧较少、颜色暗红。', trap:'易错：动脉血不是指动脉里流的血，静脉血不是指静脉里流的血；肺动脉流静脉血，肺静脉流动脉血。', ext:'相关考点：体循环动脉流动脉血，静脉流静脉血；肺循环相反。'},
   {t:'sci_common', a:'藻类植物', b:'无根茎叶分化', tip:'藻类无根、茎、叶分化。', trap:'不是苔藓。', ext:'植物分类。'},
   {t:'sci_common', a:'苔藓植物', b:'有茎叶无根·监测空气污染', tip:'苔藓有茎叶无根，可监测空气污染。', trap:'不是蕨类。', ext:'植物分类。'},
   {t:'sci_common', a:'蕨类植物', b:'有根茎叶·孢子繁殖', tip:'蕨类有根茎叶分化依靠孢子繁殖。', trap:'不是种子。', ext:'植物分类。'},
@@ -474,10 +464,13 @@ const DATA = [
   {t:'sci_common', a:'细菌', b:'无成形细胞核', tip:'细菌无成形细胞核。', trap:'不是真菌。', ext:'微生物。'},
   {t:'sci_common', a:'真菌', b:'有细胞核', tip:'真菌有细胞核。', trap:'不是细菌。', ext:'微生物。'},
   {t:'sci_common', a:'病毒', b:'无细胞结构·寄生', tip:'病毒无细胞结构只能寄生在活细胞。', trap:'不是细菌。', ext:'微生物。'},
+
+  /* ===== 地理（含大洲分界线详细版） ===== */
   {t:'sci_common', a:'地球形状', b:'两极稍扁赤道略鼓', tip:'地球形状是两极稍扁赤道略鼓的球体。', trap:'不是正球体。', ext:'地理。'},
   {t:'sci_common', a:'赤道', b:'最长纬线·南北半球', tip:'赤道是最长纬线，划分南北半球。', trap:'不是本初子午线。', ext:'地理。'},
-  {t:'sci_common', a:'本初子午线', b:'0°经线·东西经度', tip:'本初子午线即0°经线划分东西经度。', trap:'不是赤道。', ext:'地理。'},
-  {t:'sci_common', a:'东西半球分界', b:'20°W和160°E', tip:'20°W和160°E组成的经线圈划分东西半球。', trap:'不是0°。', ext:'地理。'},
+  {t:'sci_common', a:'本初子午线', b:'0°经线·划分东西经', tip:'本初子午线是0°经线，穿过英国格林尼治天文台旧址，划分东西经度。', trap:'易错：本初子午线不是东西半球分界。', ext:'相关考点：东西经各180°。'},
+  {t:'sci_common', a:'东西半球分界线', b:'20°W和160°E经线圈', tip:'东西半球分界线是20°W和160°E组成的经线圈，不是0°和180°经线。', trap:'易错：0°经线是本初子午线，用于划分东西经度，不是东西半球分界。', ext:'相关考点：20°W以东至160°E为东半球；160°E以东至20°W为西半球。'},
+  {t:'sci_common', a:'南北半球分界线', b:'赤道（0°纬线）', tip:'赤道是最长纬线，划分南北半球，也是南北纬起点。', trap:'易错：赤道不是东西半球分界。', ext:'相关考点：赤道穿过非洲、亚洲、大洋洲、南美洲。'},
   {t:'sci_common', a:'地球自转', b:'昼夜交替·地方时差', tip:'地球自转方向自西向东，产生昼夜交替、地方时差。', trap:'不是四季。', ext:'地理。'},
   {t:'sci_common', a:'地球公转', b:'四季变化·五带划分', tip:'公转产生四季变化、五带划分、昼夜长短变化。', trap:'不是昼夜交替。', ext:'地理。'},
   {t:'sci_common', a:'五带', b:'热带·北温带·南温带·北寒带·南寒带', tip:'五带分为热带、北温带、南温带、北寒带、南寒带。', trap:'不是四带。', ext:'地理。'},
@@ -485,9 +478,13 @@ const DATA = [
   {t:'sci_common', a:'海陆比例', b:'七分海洋三分陆地', tip:'地球表面七分海洋三分陆地。', trap:'不是五五分。', ext:'地理。'},
   {t:'sci_common', a:'七大洲面积', b:'亚非北南美·南极欧大洋', tip:'七大洲按面积排序亚洲、非洲、北美洲、南美洲、南极洲、欧洲、大洋洲。', trap:'不是南极最大。', ext:'地理。'},
   {t:'sci_common', a:'四大洋', b:'太平洋·大西洋·印度洋·北冰洋', tip:'四大洋太平洋、大西洋、印度洋、北冰洋。', trap:'不是五大洋。', ext:'地理。'},
-  {t:'sci_common', a:'亚欧分界线', b:'乌拉尔山·里海·大高加索', tip:'亚欧分界线乌拉尔山、乌拉尔河、里海、大高加索山脉、黑海、土耳其海峡。', trap:'不是苏伊士。', ext:'地理。'},
-  {t:'sci_common', a:'亚非分界线', b:'苏伊士运河', tip:'亚非分界线苏伊士运河。', trap:'不是巴拿马。', ext:'地理。'},
-  {t:'sci_common', a:'南北美洲分界线', b:'巴拿马运河', tip:'南北美洲分界线巴拿马运河。', trap:'不是苏伊士。', ext:'地理。'},
+  {t:'sci_common', a:'亚洲与欧洲分界线', b:'乌拉尔山—乌拉尔河—里海—大高加索—黑海—土耳其海峡', tip:'亚欧分界线是乌拉尔山脉、乌拉尔河、里海、大高加索山脉、黑海、土耳其海峡。', trap:'易错：不要把苏伊士运河当亚欧分界；苏伊士是亚非分界。', ext:'相关考点：乌拉尔山是东欧平原与西西伯利亚平原分界；土耳其海峡沟通黑海与地中海。'},
+  {t:'sci_common', a:'亚洲与非洲分界线', b:'苏伊士运河', tip:'苏伊士运河位于埃及境内，沟通地中海与红海，连接大西洋与印度洋，是亚洲与非洲的分界线，1869年通航，大大缩短欧亚航程。', trap:'易错：苏伊士运河不是亚洲与北美洲分界线；南北美洲分界线是巴拿马运河；亚欧分界线是乌拉尔山—里海—大高加索—黑海—土耳其海峡。', ext:'相关考点：苏伊士运河由法国主导开凿、埃及管理；运河以北为亚洲西奈半岛，以南为非洲埃及本土；是“海上咽喉”，具有重要战略和经济价值。'},
+  {t:'sci_common', a:'亚洲与北美洲分界线', b:'白令海峡', tip:'白令海峡位于亚洲东北端与北美洲西北端之间，沟通北冰洋与太平洋，是亚洲和北美洲的分界线，也是国际日期变更线经过处。', trap:'易错：亚洲与北美洲分界线是白令海峡，不是苏伊士运河（苏伊士运河是亚洲与非洲分界线），也不是巴拿马运河（南北美洲分界线）。', ext:'相关考点：白令海峡名称源于丹麦航海家白令；海峡西侧为俄罗斯楚科奇半岛，东侧为美国阿拉斯加；亚洲与欧洲分界线是乌拉尔山—乌拉尔河—里海—大高加索山脉—黑海—土耳其海峡。'},
+  {t:'sci_common', a:'北美洲与南美洲分界线', b:'巴拿马运河', tip:'巴拿马运河位于巴拿马境内，沟通太平洋与大西洋，是北美洲与南美洲的分界线，1914年通航。', trap:'易错：巴拿马运河不是亚洲与非洲分界线；苏伊士运河才是亚非分界。', ext:'相关考点：巴拿马运河缩短了纽约到旧金山的航程；巴拿马原属哥伦比亚，后独立并控制运河区，1999年运河主权归还巴拿马。'},
+  {t:'sci_common', a:'欧洲与非洲分界线', b:'地中海—直布罗陀海峡', tip:'欧洲与非洲以地中海、直布罗陀海峡为界。', trap:'易错：直布罗陀海峡沟通地中海与大西洋，不是苏伊士运河。', ext:'相关考点：直布罗陀海峡位于西班牙与摩洛哥之间，是地中海通往大西洋的唯一海上通道。'},
+  {t:'sci_common', a:'南极洲与南美洲分界线', b:'德雷克海峡', tip:'德雷克海峡位于南美洲南端与南极洲之间，是南美洲与南极洲的分界线，也是世界最宽最深的海峡。', trap:'易错：不是巴拿马运河；巴拿马运河是南北美洲分界。', ext:'相关考点：德雷克海峡风力强劲，航行困难。'},
+  {t:'sci_common', a:'大洲分界线速记', b:'亚非苏伊士·南北美巴拿马·亚北美白令·亚欧乌拉尔', tip:'大洲分界线速记：亚洲与非洲—苏伊士运河；北美洲与南美洲—巴拿马运河；亚洲与北美洲—白令海峡；亚洲与欧洲—乌拉尔山—乌拉尔河—里海—大高加索—黑海—土耳其海峡；欧洲与非洲—地中海—直布罗陀海峡；南美洲与南极洲—德雷克海峡。', trap:'易错：苏伊士运河只对应亚非，不要套到亚北美。', ext:'相关考点：大洲分界线常结合运河、海峡的战略位置和经济价值出题。'},
   {t:'sci_common', a:'板块构造学说', b:'六大板块·交界处活跃', tip:'全球分为六大板块，板块交界处地壳活跃多火山地震。', trap:'不是五大板块。', ext:'地理。'},
   {t:'sci_common', a:'气温随海拔', b:'每升高100米下降0.6℃', tip:'气温随海拔升高而降低，海拔每升高100米气温约下降0.6℃。', trap:'不是上升。', ext:'地理。'},
   {t:'sci_common', a:'热带雨林气候', b:'全年高温多雨', tip:'热带雨林气候全年高温多雨。', trap:'不是沙漠。', ext:'地理。'},
@@ -495,9 +492,11 @@ const DATA = [
   {t:'sci_common', a:'温带季风气候', b:'夏高温多雨·冬寒冷干燥', tip:'温带季风气候夏季高温多雨冬季寒冷干燥。', trap:'不是地中海。', ext:'地理。'},
   {t:'sci_common', a:'中国领土四至', b:'漠河·曾母暗沙·乌苏里江·帕米尔', tip:'领土最北漠河以北黑龙江主航道中心线，最南曾母暗沙，最东黑龙江乌苏里江主航道交汇处，最西帕米尔高原。', trap:'不是海南。', ext:'中国地理。'},
   {t:'sci_common', a:'中国地势', b:'西高东低·三级阶梯', tip:'地势西高东低呈三级阶梯分布。', trap:'不是东高西低。', ext:'中国地理。'},
+  {t:'sci_common', a:'第一阶梯与第二阶梯分界线', b:'昆仑山—祁连山—横断山', tip:'我国地势第一、二级阶梯分界线是昆仑山—祁连山—横断山。', trap:'易错：大兴安岭—太行山—巫山—雪峰山是第二、三级阶梯分界。', ext:'相关考点：第一阶梯以青藏高原为主；第二阶梯以高原盆地为主；第三阶梯以平原丘陵为主。'},
+  {t:'sci_common', a:'第二阶梯与第三阶梯分界线', b:'大兴安岭—太行山—巫山—雪峰山', tip:'我国地势第二、三级阶梯分界线是大兴安岭—太行山—巫山—雪峰山。', trap:'易错：不要和第一、二阶梯分界混淆。', ext:'相关考点：第三阶梯向海洋延伸，多平原丘陵。'},
   {t:'sci_common', a:'长江', b:'我国第一长河', tip:'长江是我国第一长河。', trap:'不是黄河。', ext:'中国地理。'},
   {t:'sci_common', a:'黄河', b:'我国第二长河·含沙量最大', tip:'黄河是第二长河含沙量最大。', trap:'不是长江。', ext:'中国地理。'},
-  {t:'sci_common', a:'秦岭淮河一线', b:'南北方分界线', tip:'秦岭淮河一线是重要地理分界线，划分南北方，800毫米年等降水量线，一月0℃等温线。', trap:'不是长城。', ext:'中国地理。'},
+  {t:'sci_common', a:'秦岭淮河一线', b:'南北方分界线·800mm等降水量线·1月0℃等温线', tip:'秦岭—淮河一线是我国重要地理分界线：南方与北方分界、800毫米年等降水量线、1月0℃等温线、亚热带与暖温带分界、湿润区与半湿润区分界。', trap:'易错：不是长江，也不是长城。', ext:'相关考点：以北以旱地为主，以南以水田为主；以北小麦，以南水稻。'},
   {t:'sci_common', a:'尼罗河', b:'世界最长河流', tip:'尼罗河是世界最长河流。', trap:'不是长江。', ext:'世界地理。'},
   {t:'sci_common', a:'亚马孙河', b:'流量最大流域面积最广', tip:'亚马孙河流量最大流域面积最广。', trap:'不是尼罗河。', ext:'世界地理。'},
   {t:'sci_common', a:'撒哈拉沙漠', b:'世界最大沙漠', tip:'撒哈拉沙漠是世界最大沙漠。', trap:'不是塔克拉玛干。', ext:'世界地理。'},
@@ -515,14 +514,12 @@ const DATA = [
   {t:'sci_common', a:'东北平原', b:'面积最大·黑土广布', tip:'东北平原面积最大黑土广布。', trap:'不是华北。', ext:'中国地理。'},
   {t:'sci_common', a:'华北平原', b:'黄淮海平原', tip:'华北平原又称黄淮海平原。', trap:'不是东北。', ext:'中国地理。'},
   {t:'sci_common', a:'长江中下游平原', b:'水乡鱼米之乡', tip:'长江中下游平原水乡鱼米之乡。', trap:'不是东北。', ext:'中国地理。'},
-  {t:'sci_common', a:'大兴安岭等', b:'二、三阶梯分界线', tip:'大兴安岭、太行山、巫山、雪峰山为二、三阶梯分界线。', trap:'不是秦岭。', ext:'中国地理。'},
   {t:'sci_common', a:'长江发源', b:'唐古拉山·东海', tip:'长江发源于唐古拉山，注入东海。', trap:'不是黄河。', ext:'中国地理。'},
   {t:'sci_common', a:'三峡水利枢纽', b:'最大水利工程', tip:'三峡水利枢纽是最大水利工程。', trap:'不是都江堰。', ext:'中国地理。'},
   {t:'sci_common', a:'黄河发源', b:'巴颜喀拉山·渤海', tip:'黄河发源于巴颜喀拉山，注入渤海，中游流经黄土高原，下游形成地上河。', trap:'不是长江。', ext:'中国地理。'},
   {t:'sci_common', a:'季风气候', b:'东部为主', tip:'气候以季风气候为主，东部自北向南依次是温带季风气候、亚热带季风气候、热带季风气候。', trap:'不是西部。', ext:'中国地理。'},
   {t:'sci_common', a:'水资源分布', b:'南多北少东多西少', tip:'水资源南多北少东多西少。', trap:'不是北多。', ext:'中国地理。'},
   {t:'sci_common', a:'台湾岛', b:'我国第一大岛', tip:'台湾岛是我国第一大岛，海南岛第二大岛。', trap:'不是海南。', ext:'中国地理。'},
-  {t:'sci_common', a:'世界大洲排序', b:'亚非北南美·南极欧大洋', tip:'七大洲面积排序亚洲、非洲、北美洲、南美洲、南极洲、欧洲、大洋洲。', trap:'不是南极最大。', ext:'世界地理。'},
   {t:'sci_common', a:'南极洲', b:'跨经度最广', tip:'南极洲跨经度最广。', trap:'不是亚洲。', ext:'世界地理。'},
   {t:'sci_common', a:'欧洲', b:'平均海拔最低', tip:'欧洲平均海拔最低。', trap:'不是亚洲。', ext:'世界地理。'},
   {t:'sci_common', a:'太平洋', b:'面积最大最深', tip:'太平洋面积最大最深。', trap:'不是大西洋。', ext:'世界地理。'},
@@ -543,7 +540,6 @@ const DATA = [
   {t:'sci_common', a:'印度', b:'南亚人口大国', tip:'印度是南亚人口大国。', trap:'不是中国。', ext:'世界地理。'},
 
   /* ===== 传统文化 ===== */
-  // 天文历法
   {t:'culture_astro', a:'北斗七星', b:'辨别方向定季节', tip:'北斗七星用于辨别方向定季节。', trap:'不是用来定年。', ext:'古代天象。'},
   {t:'culture_astro', a:'二十八星宿', b:'古代星空分区', tip:'二十八星宿是古代星空分区。', trap:'不是二十四节气。', ext:'古代天象。'},
   {t:'culture_astro', a:'四象', b:'苍龙·白虎·朱雀·玄武', tip:'四象对应东方苍龙、西方白虎、南方朱雀、北方玄武，每象包含七宿。', trap:'不是十二生肖。', ext:'古代天象。'},
@@ -561,8 +557,6 @@ const DATA = [
   {t:'culture_astro', a:'三垣四象', b:'星官', tip:'古人观星授时，三垣四象。', trap:'不是节气。', ext:'天文。'},
   {t:'culture_astro', a:'《甘石星经》', b:'世界最早星表', tip:'《甘石星经》是世界最早星表。', trap:'不是《授时历》。', ext:'天文。'},
   {t:'culture_astro', a:'《授时历》', b:'郭守敬·精度极高', tip:'郭守敬《授时历》精度极高。', trap:'不是《甘石星经》。', ext:'天文。'},
-
-  // 节日民俗
   {t:'culture_festival', a:'春节', b:'正月初一·辞旧迎新', tip:'汉族传统节日，农历正月初一，辞旧迎新阖家团圆。', trap:'不是元宵。', ext:'传统节日。'},
   {t:'culture_festival', a:'元宵节', b:'正月十五·赏灯猜谜', tip:'农历正月十五，赏花灯猜灯谜。', trap:'不是中秋。', ext:'传统节日。'},
   {t:'culture_festival', a:'清明节', b:'公历4月4至6日·祭祖踏青', tip:'公历4月4至6日，祭祖踏青。', trap:'不是端午。', ext:'传统节日。'},
@@ -578,8 +572,6 @@ const DATA = [
   {t:'culture_festival', a:'歌圩节', b:'壮族·农历三月初三', tip:'壮族农历三月初三，对歌交友、祭祀。', trap:'不是芦笙节。', ext:'少数民族节日。'},
   {t:'culture_festival', a:'芦笙节', b:'苗族·农历正月', tip:'苗族农历正月，欢庆祈福。', trap:'不是歌圩节。', ext:'少数民族节日。'},
   {t:'culture_festival', a:'古尔邦节', b:'维吾尔族·伊斯兰历十二月十日', tip:'维吾尔族伊斯兰历十二月十日，献祭祈福。', trap:'不是开斋节。', ext:'少数民族节日。'},
-
-  // 神话传说
   {t:'culture_myth', a:'盘古开天辟地', b:'化为山川江河', tip:'盘古生于混沌之中，撑开天地，死后身躯化为山川草木江河。', trap:'不是女娲。', ext:'中国上古神话。'},
   {t:'culture_myth', a:'女娲抟土造人', b:'炼五色石补天', tip:'女娲用泥土塑造人类，天塌之后炼五色石补天，斩巨鳌四足撑起四极。', trap:'不是盘古。', ext:'中国上古神话。'},
   {t:'culture_myth', a:'夸父逐日', b:'手杖化为桃林', tip:'夸父追赶太阳，口渴饮干黄河渭水，渴死途中，手杖化为桃林。', trap:'不是精卫。', ext:'中国上古神话。'},
@@ -604,8 +596,6 @@ const DATA = [
   {t:'culture_myth', a:'奥德修斯', b:'历经十年返乡', tip:'奥德修斯历经十年返乡。', trap:'不是普罗米修斯。', ext:'西方神话。'},
   {t:'culture_myth', a:'奥丁', b:'北欧神话主神', tip:'北欧神话主神奥丁。', trap:'不是宙斯。', ext:'西方神话。'},
   {t:'culture_myth', a:'托尔', b:'雷神', tip:'雷神托尔。', trap:'不是奥丁。', ext:'西方神话。'},
-
-  // 民间故事传说
   {t:'culture_myth', a:'牛郎织女', b:'七月初七鹊桥相会', tip:'牛郎自幼贫苦，与老牛相依为伴，老牛指引他结识织女，二人成婚生子，王母娘娘强行拆散，只允许每年农历七月初七鹊桥相会。', trap:'不是孟姜女。', ext:'民间故事传说。'},
   {t:'culture_myth', a:'孟姜女哭长城', b:'长城崩塌', tip:'孟姜女新婚不久丈夫范喜良被抓去修筑长城，孟姜女千里寻夫，得知丈夫已死，痛哭之下长城崩塌。', trap:'不是白蛇传。', ext:'民间故事传说。'},
   {t:'culture_myth', a:'梁山伯与祝英台', b:'化为蝴蝶双飞', tip:'祝英台女扮男装求学，与梁山伯相知相爱，祝家将英台另许他人，梁山伯病逝，英台出嫁途中跳入其坟墓，二人化为蝴蝶双飞。', trap:'不是牛郎织女。', ext:'民间故事传说。'},
@@ -615,8 +605,6 @@ const DATA = [
   {t:'culture_myth', a:'刘三姐', b:'壮族歌仙', tip:'壮族歌仙刘三姐聪明善歌，用山歌反抗地主欺压。', trap:'不是阿凡提。', ext:'民间故事传说。'},
   {t:'culture_myth', a:'阿凡提', b:'维吾尔民间人物', tip:'维吾尔民间人物，机智幽默，常常捉弄财主、帮助穷苦百姓。', trap:'不是刘三姐。', ext:'民间故事传说。'},
   {t:'culture_myth', a:'马头琴传说', b:'苏和的白马', tip:'草原少年苏和的白马被害，他用白马筋骨做成马头琴，寄托思念。', trap:'不是八仙。', ext:'民间故事传说。'},
-
-  // 地理称谓与选官制度
   {t:'culture_title', a:'江', b:'长江', tip:'江专指长江。', trap:'不是黄河。', ext:'地理称谓。'},
   {t:'culture_title', a:'河', b:'黄河', tip:'河专指黄河。', trap:'不是长江。', ext:'地理称谓。'},
   {t:'culture_title', a:'山东', b:'崤山以东', tip:'山东指崤山以东。', trap:'不是太行山。', ext:'地理称谓。'},
@@ -632,9 +620,9 @@ const DATA = [
   {t:'culture_title', a:'垂髫', b:'三四岁至七八岁', tip:'垂髫三四岁至七八岁。', trap:'不是总角。', ext:'年龄称谓。'},
   {t:'culture_title', a:'总角', b:'八九岁至十三四岁', tip:'总角八九岁至十三四岁。', trap:'不是豆蔻。', ext:'年龄称谓。'},
   {t:'culture_title', a:'豆蔻', b:'女子十三四岁', tip:'豆蔻女子十三四岁。', trap:'不是及笄。', ext:'年龄称谓。'},
-  {t:'culture_title', a:'及笄', b:'女子十五岁', tip:'及笄女子十五岁。', trap:'不是束发。', ext:'年龄称谓。'},
+  {t:'culture_title', a:'及笄', b:'女子十五岁', tip:'及笄指女子十五岁，古代女子十五岁行笄礼，表示成年。', trap:'易错：男子二十岁是弱冠；女子十三四岁是豆蔻。', ext:'相关考点：年龄称谓常考：襁褓、孩提、垂髫、总角、豆蔻、及笄、束发、弱冠、而立、不惑、知天命、花甲、古稀、耄耋、期颐。'},
   {t:'culture_title', a:'束发', b:'男子十五岁', tip:'束发男子十五岁。', trap:'不是弱冠。', ext:'年龄称谓。'},
-  {t:'culture_title', a:'弱冠', b:'男子二十岁', tip:'弱冠男子二十岁。', trap:'不是而立。', ext:'年龄称谓。'},
+  {t:'culture_title', a:'弱冠', b:'男子二十岁', tip:'弱冠指男子二十岁，古代男子二十岁行冠礼，表示成年。', trap:'易错：女子十五岁是及笄。', ext:'相关考点：三十而立、四十不惑、五十知天命。'},
   {t:'culture_title', a:'而立', b:'三十岁', tip:'而立三十岁。', trap:'不是不惑。', ext:'年龄称谓。'},
   {t:'culture_title', a:'不惑', b:'四十岁', tip:'不惑四十岁。', trap:'不是知天命。', ext:'年龄称谓。'},
   {t:'culture_title', a:'知天命', b:'五十岁', tip:'知天命五十岁。', trap:'不是花甲。', ext:'年龄称谓。'},
@@ -777,7 +765,6 @@ const DATA = [
   {t:'literature', a:'茨威格', b:'奥地利·《一个陌生女人的来信》', tip:'茨威格奥地利《一个陌生女人的来信》。', trap:'不是海伦凯勒。', ext:'外国现代文学。'},
 
   /* ===== 艺术 ===== */
-  // 绘画
   {t:'art', a:'顾恺之', b:'才绝画绝痴绝', tip:'东晋顾恺之，才绝画绝痴绝，主张以形写神，代表作《洛神赋图》《女史箴图》。', trap:'不是吴道子。', ext:'中国绘画。'},
   {t:'art', a:'《游春图》', b:'现存最早山水画', tip:'隋展子虔《游春图》是现存最早山水画。', trap:'不是《洛神赋图》。', ext:'中国绘画。'},
   {t:'art', a:'吴道子', b:'画圣·吴带当风', tip:'唐代吴道子画圣，线条被称为吴带当风，《送子天王图》。', trap:'不是顾恺之。', ext:'中国绘画。'},
@@ -809,8 +796,6 @@ const DATA = [
   {t:'art', a:'莫奈', b:'印象派', tip:'印象派，莫奈《日出·印象》《睡莲》，雷诺阿《煎饼磨坊的舞会》，德加《舞女》，马奈《草地上的午餐》。', trap:'不是梵高。', ext:'外国绘画。'},
   {t:'art', a:'塞尚', b:'现代绘画之父', tip:'后印象派，塞尚现代绘画之父《圣维克多山》，梵高《星月夜》《向日葵》，高更《我们从哪里来我们是谁我们往哪里去》。', trap:'不是梵高。', ext:'外国绘画。'},
   {t:'art', a:'马蒂斯', b:'野兽派', tip:'现代绘画，野兽派马蒂斯《舞蹈》，立体主义毕加索《亚维农少女》《格尔尼卡》，蒙克表现主义《呐喊》，达利超现实主义《记忆的永恒》。', trap:'不是毕加索。', ext:'外国绘画。'},
-
-  // 书法
   {t:'art', a:'甲骨文', b:'最早成熟文字', tip:'汉字发展顺序甲骨文殷商刻于龟甲兽骨，我国最早成熟文字。', trap:'不是金文。', ext:'文字与书法。'},
   {t:'art', a:'金文', b:'钟鼎文', tip:'金文又叫钟鼎文商周青铜器铭文。', trap:'不是甲骨文。', ext:'文字与书法。'},
   {t:'art', a:'小篆', b:'秦统一后标准文字', tip:'小篆秦统一后标准文字。', trap:'不是隶书。', ext:'文字与书法。'},
@@ -827,8 +812,6 @@ const DATA = [
   {t:'art', a:'宋四家', b:'苏黄米蔡', tip:'宋四家苏轼、黄庭坚、米芾、蔡襄。', trap:'不是初唐四大家。', ext:'文字与书法。'},
   {t:'art', a:'赵孟頫', b:'赵体·楷书四大家', tip:'元代赵孟頫赵体，楷书四大家欧阳询、颜真卿、柳公权、赵孟頫。', trap:'不是宋四家。', ext:'文字与书法。'},
   {t:'art', a:'文徵明董其昌', b:'明代书法', tip:'明代文徵明、董其昌。', trap:'不是宋四家。', ext:'文字与书法。'},
-
-  // 雕塑
   {t:'art', a:'三星堆', b:'青铜大立人', tip:'先秦，古蜀三星堆青铜雕塑，青铜大立人、纵目面具、青铜神树造型奇特。', trap:'不是兵马俑。', ext:'中国雕塑。'},
   {t:'art', a:'秦始皇陵兵马俑', b:'世界第八大奇迹', tip:'秦汉，秦始皇陵兵马俑位于陕西临潼，写实逼真，规模宏大，被誉为世界第八大奇迹。', trap:'不是三星堆。', ext:'中国雕塑。'},
   {t:'art', a:'马踏匈奴', b:'霍去病墓', tip:'西汉霍去病墓石刻采用循石造型，代表作马踏匈奴。', trap:'不是兵马俑。', ext:'中国雕塑。'},
@@ -849,8 +832,6 @@ const DATA = [
   {t:'art', a:'巴托尔迪', b:'《自由女神像》', tip:'近代，巴托尔迪《自由女神像》。', trap:'不是罗丹。', ext:'外国雕塑。'},
   {t:'art', a:'布朗库西', b:'《吻》', tip:'现代雕塑，布朗库西《吻》，贾科梅蒂瘦长人形雕塑。', trap:'不是罗丹。', ext:'外国雕塑。'},
   {t:'art', a:'断臂维纳斯', b:'古希腊雕塑', tip:'《米洛斯的维纳斯》又称断臂的维纳斯，属于古希腊雕塑。', trap:'不是文艺复兴。', ext:'外国雕塑。'},
-
-  // 建筑
   {t:'art', a:'斗拱', b:'木结构特色构件', tip:'中国古代建筑以木结构为主，斗拱为特色构件，屋顶等级从高到低为重檐庑殿顶、重檐歇山顶、单檐庑殿顶、单檐歇山顶、攒尖顶、悬山顶、硬山顶。', trap:'不是砖石。', ext:'中国建筑。'},
   {t:'art', a:'北京故宫', b:'紫禁城', tip:'宫殿建筑，北京故宫又称紫禁城，明清皇宫，太和殿等级最高，布局讲究中轴对称、左祖右社、前朝后寝，沈阳故宫是清代早期皇宫。', trap:'不是布达拉宫。', ext:'中国建筑。'},
   {t:'art', a:'北京天坛', b:'祭天专用', tip:'坛庙，北京天坛，圜丘坛、祈年殿，祭天专用，太庙祭祀祖先，曲阜孔庙祭祀孔子。', trap:'不是故宫。', ext:'中国建筑。'},
@@ -874,8 +855,6 @@ const DATA = [
   {t:'art', a:'凡尔赛宫', b:'古典主义建筑', tip:'古典主义建筑庄重规整，法国凡尔赛宫。', trap:'不是巴洛克。', ext:'外国建筑。'},
   {t:'art', a:'泰姬陵', b:'莫卧儿建筑', tip:'亚洲其他，印度泰姬陵为莫卧儿建筑，纯白大理石陵墓，柬埔寨吴哥窟，伊斯兰建筑蓝色清真寺。', trap:'不是泰姬陵。', ext:'外国建筑。'},
   {t:'art', a:'悉尼歌剧院', b:'近现代建筑', tip:'近现代，悉尼歌剧院贝壳造型，美国流水别墅赖特作品，巴黎埃菲尔铁塔，古根海姆博物馆，自由女神像基座建筑。', trap:'不是埃菲尔铁塔。', ext:'外国建筑。'},
-
-  // 音乐
   {t:'art', a:'伯牙', b:'《高山流水》', tip:'古代音乐家，春秋伯牙善鼓琴，《高山流水》，师旷晋国乐师，战国荆轲相关《易水歌》，汉代李延年，唐代李龟年宫廷乐师，明代朱载堉被称为乐圣，首创十二平均律。', trap:'不是师旷。', ext:'中国音乐。'},
   {t:'art', a:'《广陵散》', b:'古琴曲', tip:'古代名曲，古琴曲《高山流水》《广陵散》《梅花三弄》《平沙落雁》《渔舟唱晚》，琵琶曲《十面埋伏》《春江花月夜》《霸王卸甲》，二胡曲《二泉映月》。', trap:'不是琵琶曲。', ext:'中国音乐。'},
   {t:'art', a:'聂耳', b:'《义勇军进行曲》', tip:'近现代音乐家，聂耳《义勇军进行曲》《卖报歌》，冼星海《黄河大合唱》《在太行山上》，贺绿汀《牧童短笛》，马可《南泥湾》，华彦钧即阿炳，盲人音乐家，代表作《二泉映月》。', trap:'不是冼星海。', ext:'中国音乐。'},
@@ -887,8 +866,6 @@ const DATA = [
   {t:'art', a:'德彪西', b:'印象派音乐', tip:'民族乐派，格里格、西贝柳斯，印象派，德彪西《月光》《牧神午后》，现代音乐有爵士、摇滚等。', trap:'不是古典主义。', ext:'外国音乐。'},
   {t:'art', a:'弦乐', b:'小提琴·中提琴', tip:'外国乐器，弦乐小提琴、中提琴、大提琴、低音提琴，木管长笛、单簧管、双簧管、大管，铜管圆号、小号、长号、大号，打击乐定音鼓，键盘乐器钢琴、管风琴。', trap:'不是管乐。', ext:'外国音乐。'},
   {t:'art', a:'威尔第普契尼', b:'歌剧大师', tip:'其他知名音乐家，威尔第、普契尼是歌剧大师，约翰·施特劳斯圆舞曲之王，《蓝色多瑙河》。', trap:'不是施特劳斯。', ext:'外国音乐。'},
-
-  // 戏曲
   {t:'art', a:'四功五法', b:'唱念做打·手眼身法步', tip:'戏曲基本功是唱念做打，四功，手法眼身法步为五法。', trap:'不是生旦净丑。', ext:'中国戏曲。'},
   {t:'art', a:'生旦净丑', b:'行当', tip:'行当以生旦净丑为主，生扮演男性，含老生、小生、武生；旦扮演女性，青衣端庄、花旦活泼、刀马旦武旦擅武、老旦老年女性；净又叫花脸，勾画脸谱；丑俗称小花脸，鼻梁抹白粉，分文丑武丑。', trap:'不是生旦末丑。', ext:'中国戏曲。'},
   {t:'art', a:'脸谱色彩', b:'红忠·黑直·白奸', tip:'脸谱色彩寓意，红忠、黑直、白奸、黄暴、蓝刚。', trap:'不是红奸。', ext:'中国戏曲。'},
@@ -898,8 +875,6 @@ const DATA = [
   {t:'art', a:'秦腔', b:'梆子腔鼻祖', tip:'其他重要剧种，秦腔是梆子腔鼻祖。', trap:'不是豫剧。', ext:'中国戏曲。'},
   {t:'art', a:'元杂剧', b:'关马郑白', tip:'元杂剧，元曲四大家关汉卿《窦娥冤》、白朴《梧桐雨》、马致远《汉宫秋》、郑光祖《倩女离魂》，王实甫《西厢记》。', trap:'不是昆曲。', ext:'中国戏曲。'},
   {t:'art', a:'临川四梦', b:'汤显祖', tip:'明代汤显祖临川四梦《牡丹亭》《紫钗记》《邯郸记》《南柯记》。', trap:'不是关汉卿。', ext:'中国戏曲。'},
-
-  // 电影
   {t:'art', a:'《定军山》', b:'中国第一部电影', tip:'中国第一部电影是1905年谭鑫培主演的《定军山》，属于京剧无声影片。', trap:'不是《歌女红牡丹》。', ext:'中国电影。'},
   {t:'art', a:'《歌女红牡丹》', b:'第一部有声电影', tip:'中国第一部有声电影是1931年《歌女红牡丹》。', trap:'不是《定军山》。', ext:'中国电影。'},
   {t:'art', a:'《生死恨》', b:'第一部彩色电影', tip:'中国第一部彩色电影是1948年《生死恨》。', trap:'不是《歌女红牡丹》。', ext:'中国电影。'},
@@ -953,19 +928,7 @@ const DATA = [
   {t:'special', a:'人生自古谁无死', b:'文天祥·南宋', tip:'《过零丁洋》。', trap:'不是岳飞。', ext:'文天祥《过零丁洋》名句：“人生自古谁无死，留取丹心照汗青。”'}
 ];
 
-/* =========================================================
-   大类映射
-   ========================================================= */
-const TOPICS = [
-  {key:'all', name:'混合挑战'}, {key:'wrongbook', name:'📕 错题本'},
-  {key:'cn_his', name:'中国史'}, {key:'world_his', name:'世界史'},
-  {key:'sci', name:'科技常识'}, {key:'sci_common', name:'科学常识'},
-  {key:'culture_astro', name:'天文历法'}, {key:'culture_festival', name:'节日民俗'}, {key:'culture_myth', name:'神话传说'}, {key:'culture_title', name:'称谓与制度'},
-  {key:'literature', name:'文学常识'},
-  {key:'art', name:'艺术常识'},
-  {key:'special', name:'专题汇总(高频易混)'}
-];
-
+/* ===== 逻辑部分（原样保留） ===== */
 const board=document.getElementById('board'),colLeft=document.getElementById('colLeft'),colRight=document.getElementById('colRight'),svg=document.getElementById('lines'),tabsEl=document.getElementById('tabs'),toastEl=document.getElementById('toast'),scoreEl=document.getElementById('score'),comboEl=document.getElementById('combo'),timeEl=document.getElementById('time'),overlay=document.getElementById('overlay'),kpisEl=document.getElementById('kpis'),reviewEl=document.getElementById('review'),nextBtn=document.getElementById('nextBtn'),homeBtn=document.getElementById('homeBtn'),restartBtn=document.getElementById('restart'),libBtn=document.getElementById('libBtn'),libOverlay=document.getElementById('libOverlay'),libContent=document.getElementById('libContent'),libClose=document.getElementById('libClose'),themeBtn=document.getElementById('themeBtn'),fontPlus=document.getElementById('fontPlus'),fontMinus=document.getElementById('fontMinus'),searchInput=document.getElementById('searchInput');
 const NS='http://www.w3.org/2000/svg',COUNT=6;
 let pairs=[],sel=null,lock=false,topic='all',totalScore=0,round={right:0,wrong:0,combo:0,maxCombo:0,start:0},timerId=null,usedPairsHistory=new Set();
@@ -1083,15 +1046,12 @@ function renderLibrary(filterText = '') {
 
   groups.forEach(g => {
     let groupHtml = '';
-    
     g.keys.forEach((key, kIdx) => {
       const items = DATA.filter(d => d.t === key && 
         (d.a.toLowerCase().includes(searchLower) || d.b.toLowerCase().includes(searchLower) || d.tip.toLowerCase().includes(searchLower) || (d.trap && d.trap.toLowerCase().includes(searchLower)) || (d.ext && d.ext.toLowerCase().includes(searchLower)))
       );
-      
       if (items.length === 0) return;
       hasResult = true;
-      
       const subId = `${g.id}_sub${kIdx}`;
       groupHtml += `
         <button class="lib-h2-btn" onclick="toggleLib('${subId}',this)">
@@ -1100,7 +1060,6 @@ function renderLibrary(filterText = '') {
         </button>
         <div class="lib-content-wrapper ${filterText ? 'show' : ''}" id="${subId}" style="padding-left:10px;">
       `;
-      
       items.forEach((item, i) => {
         const kbId = `kb_${g.id}_${kIdx}_${i}`;
         groupHtml += `
@@ -1119,7 +1078,6 @@ function renderLibrary(filterText = '') {
       });
       groupHtml += `</div>`;
     });
-
     if (groupHtml) {
       html += `
         <div class="lib-section">
@@ -1138,39 +1096,32 @@ function renderLibrary(filterText = '') {
   if (!hasResult) {
     html = `<div class="no-result">没有找到匹配的知识点，换个关键词试试~</div>`;
   }
-
   libContent.innerHTML = html;
 }
 
-// 搜索框事件
-searchInput.addEventListener('input', (e) => {
-  renderLibrary(e.target.value.trim());
-});
+searchInput.addEventListener('input', (e) => { renderLibrary(e.target.value.trim()); });
 
-// 折叠/展开大分类
 window.toggleLib = function(id, btn) {
   const el = document.getElementById(id);
-  if (el.classList.contains('show')) {
-    el.classList.remove('show');
-    btn.classList.remove('active');
-  } else {
-    el.classList.add('show');
-    btn.classList.add('active');
-  }
+  if (el.classList.contains('show')) { el.classList.remove('show'); btn.classList.remove('active'); }
+  else { el.classList.add('show'); btn.classList.add('active'); }
 }
-
-// 折叠/展开单个知识点深度解析
 window.toggleKb = function(id, summaryEl) {
   const el = document.getElementById(id);
   const arrow = summaryEl.querySelector('.arrow');
-  if (el.classList.contains('show')) {
-    el.classList.remove('show');
-    arrow.style.transform = 'rotate(0deg)';
-  } else {
-    el.classList.add('show');
-    arrow.style.transform = 'rotate(180deg)';
-  }
+  if (el.classList.contains('show')) { el.classList.remove('show'); arrow.style.transform = 'rotate(0deg)'; }
+  else { el.classList.add('show'); arrow.style.transform = 'rotate(180deg)'; }
 }
+
+const TOPICS = [
+  {key:'all', name:'混合挑战'}, {key:'wrongbook', name:'📕 错题本'},
+  {key:'cn_his', name:'中国史'}, {key:'world_his', name:'世界史'},
+  {key:'sci', name:'科技常识'}, {key:'sci_common', name:'科学常识'},
+  {key:'culture_astro', name:'天文历法'}, {key:'culture_festival', name:'节日民俗'}, {key:'culture_myth', name:'神话传说'}, {key:'culture_title', name:'称谓与制度'},
+  {key:'literature', name:'文学常识'},
+  {key:'art', name:'艺术常识'},
+  {key:'special', name:'专题汇总(高频易混)'}
+];
 
 TOPICS.forEach(t=>{const btn=document.createElement('button');btn.className='tab'+(t.key===topic?' on':'');btn.textContent=t.name;btn.addEventListener('click',()=>{topic=t.key;document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));btn.classList.add('on');startRound()});tabsEl.appendChild(btn)});
 restartBtn.addEventListener('click',()=>{if(topic==='wrongbook'&&getWrongList().length>0){if(confirm('清空错题本？')){localStorage.removeItem('teach_wrongbook');usedPairsHistory.clear();setToast('已清空','ok');startRound();return}}startRound()});
